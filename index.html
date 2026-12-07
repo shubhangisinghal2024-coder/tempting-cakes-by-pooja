@@ -3,28 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Fresh Cakes Online | Tempting cakes by Pooja — Mumbai</title>
+  <title>Tempting cakes by Pooja | Our Products & Cakes — Mumbai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --mint-header: #A8DCD2;
+      --mint-soft: #C6EAE3;
+      --pink-logo: #F3B8B2;
+      --ink: #171717;
+      --text-sub: #4F4F4F;
+      --muted: #767676;
       --bg-page: #FFFFFF;
-      --bg-soft: #FAF6F2;
-      --bg-banner: #F5EBE1;
-      --bg-card-img: #F8F3EE;
-      --choco: #3B231C;
-      --choco-dark: #26140F;
-      --text-body: #5C4740;
-      --text-muted: #8A756E;
-      --accent: #A95C4A;
-      --accent-hover: #8C4737;
-      --veg-green: #1E7E34;
-      --vegan-teal: #1D6F5C;
-      --border: #EAE0D8;
-      --shadow-card: 0 4px 16px rgba(59, 35, 28, 0.05);
-      --shadow-hover: 0 10px 26px rgba(59, 35, 28, 0.10);
-      --radius: 12px;
+      --bg-card: #FAFAFA;
+      --border: #E5E5E5;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.09);
     }
 
     * {
@@ -33,16 +30,23 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-page);
-      color: var(--choco);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+      line-height: 1.45;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', Georgia, serif;
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
     }
 
     a {
@@ -50,257 +54,248 @@
       text-decoration: none;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Top Announcement Bar */
-    .announcement-bar {
-      background: var(--choco);
-      color: #FDF7F2;
-      font-size: 0.8rem;
-      padding: 8px 16px;
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-
-    /* Header */
-    header {
+    /* Top Mint Bar + Second Nav Row */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 90;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      background: var(--mint-header);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
-    .header-inner {
+    .top-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
-      gap: 16px;
+      gap: 18px;
+      padding: 12px 0;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
+    .logo-badge {
+      background: var(--pink-logo);
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--choco);
+      font-style: italic;
+      padding: 6px 18px;
+      border-radius: 6px;
+      white-space: nowrap;
       line-height: 1.1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
-    .brand-sub {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 2px;
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 560px;
     }
 
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-body);
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
     }
 
-    .nav-menu a:hover,
-    .nav-menu a.active {
-      color: var(--accent);
+    .search-box {
+      width: 100%;
+      padding: 10px 16px 10px 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      color: var(--ink);
     }
 
-    .header-actions {
+    .search-box:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: -1px;
+    }
+
+    .header-right-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .location-pill {
+    .login-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--choco);
+      white-space: nowrap;
     }
 
-    .cart-trigger {
+    .cart-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--choco);
-      color: #fff;
-      border: none;
-      font-size: 0.86rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      font-size: 0.85rem;
       font-weight: 600;
-      transition: background 0.2s;
+      white-space: nowrap;
     }
 
-    .cart-trigger:hover {
-      background: var(--accent);
-    }
-
-    .cart-badge {
-      background: #fff;
-      color: var(--choco);
+    .cart-count-pill {
+      background: var(--pink-logo);
+      color: var(--ink);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 1px 7px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
     }
 
-    /* Collection Banner (Theobroma style) */
-    .collection-hero {
-      background: linear-gradient(180deg, var(--bg-banner) 0%, var(--bg-soft) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 36px 0 32px;
-      text-align: center;
+    .sub-nav-row {
+      background: var(--mint-header);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 9px 0;
     }
 
-    .breadcrumb {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .collection-hero h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--choco);
-      margin-bottom: 8px;
-    }
-
-    .collection-hero p {
-      max-width: 650px;
-      margin: 0 auto 14px;
-      font-size: 0.94rem;
-      color: var(--text-body);
-    }
-
-    .store-tags {
+    .sub-nav-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-    }
-
-    .store-tag {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.76rem;
+      gap: 28px;
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--choco);
+      color: var(--ink);
     }
 
-    /* Filter & Sort Toolbar */
-    .toolbar {
-      position: sticky;
-      top: 72px;
-      z-index: 80;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+    .sub-nav-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    .toolbar-inner {
+    /* Section Headings */
+    .section-block {
+      padding: 36px 0;
+    }
+
+    .section-title-center {
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    /* Our Products 6-Column Category Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .category-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-tile:hover,
+    .category-tile.active {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--ink);
+    }
+
+    .category-tile-img {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-tile-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F4F4F4;
+      padding: 14px;
+    }
+
+    .logo-tile-placeholder span {
+      background: var(--pink-logo);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    .category-tile-label {
+      padding: 12px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    /* Items Grid (6 columns on wide, matching screenshot bottom row) */
+    .items-section {
+      padding: 12px 0 48px;
+    }
+
+    .items-topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--choco);
-      color: var(--choco);
-    }
-
-    .pill-btn.active {
-      background: var(--choco);
-      color: #fff;
-      border-color: var(--choco);
-    }
-
-    .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .search-input,
-    .sort-select {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.84rem;
-      color: var(--choco);
-      background: #fff;
-    }
-
-    /* Product Grid (4 columns like Theobroma collections) */
-    .catalog-section {
-      padding: 34px 0 56px;
-    }
-
-    .results-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .products-grid {
+    .items-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
     }
 
-    .product-card {
-      background: #fff;
+    .item-card {
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-card);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -308,201 +303,135 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .product-card:hover {
+    .item-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
     }
 
-    .product-thumb {
+    .item-img-box {
       position: relative;
       aspect-ratio: 1 / 1;
-      background: var(--bg-card-img);
+      background: var(--bg-card);
       overflow: hidden;
       cursor: pointer;
     }
 
-    .product-thumb img {
+    .item-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
     }
 
-    .product-card:hover .product-thumb img {
-      transform: scale(1.04);
-    }
-
-    /* FSSAI-style Veg / Vegan indicator badge */
-    .diet-mark {
+    .diet-tag {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 4px 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.7rem;
-      font-weight: 700;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
-      color: var(--veg-green);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .diet-mark.vegan {
-      color: var(--vegan-teal);
-    }
-
-    .veg-square {
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid currentColor;
-      display: inline-grid;
-      place-items: center;
-    }
-
-    .veg-square::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .product-info {
-      padding: 15px;
+    .item-body {
+      padding: 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
+      gap: 10px;
     }
 
-    .product-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.98rem;
+    .item-name {
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--choco);
-      margin-bottom: 6px;
-      line-height: 1.35;
+      color: var(--ink);
+      line-height: 1.3;
     }
 
-    .product-desc {
-      font-size: 0.81rem;
-      color: var(--text-body);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .item-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .product-desc.expanded {
-      -webkit-line-clamp: unset;
-    }
-
-    .read-more-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 0 0;
-      text-align: left;
-    }
-
-    .allergen-note {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .product-footer {
+    .item-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F1F1;
     }
 
-    .product-price {
-      font-size: 1rem;
+    .item-price {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .btn-add-item {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--choco);
     }
 
-    .add-btn {
-      padding: 7px 16px;
-      border-radius: 8px;
-      border: 1.5px solid var(--choco);
-      background: #fff;
-      color: var(--choco);
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: all 0.15s ease;
+    .btn-add-item:hover {
+      background: var(--ink);
+      color: #FFFFFF;
     }
 
-    .add-btn:hover {
-      background: var(--choco);
-      color: #fff;
-    }
-
-    .qty-stepper {
+    .stepper {
       display: inline-flex;
       align-items: center;
-      border: 1.5px solid var(--choco);
-      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 7px;
       overflow: hidden;
-      background: var(--choco);
-      color: #fff;
     }
 
-    .qty-stepper button {
+    .stepper button {
       background: transparent;
       border: none;
-      color: #fff;
-      width: 28px;
-      height: 30px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .qty-stepper span {
-      padding: 0 8px;
-      font-size: 0.84rem;
+      color: #FFFFFF;
+      width: 24px;
+      height: 26px;
       font-weight: 700;
     }
 
-    /* Photo Manager Section */
-    .photo-studio {
-      background: var(--bg-soft);
+    .stepper span {
+      padding: 0 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Photo Uploader & Info Sections */
+    .soft-band {
+      background: #F9F9F9;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 48px 0;
+      padding: 40px 0;
     }
 
-    .studio-card {
-      background: #fff;
+    .card-box {
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
     }
 
-    .studio-card h2 {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-    }
-
-    .studio-card > p {
-      font-size: 0.88rem;
-      color: var(--text-body);
-      margin-bottom: 18px;
-    }
-
-    .studio-grid {
+    .form-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      margin-top: 14px;
     }
 
     .field {
@@ -512,171 +441,142 @@
     }
 
     .field label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sub);
     }
 
     .field input,
     .field select {
-      padding: 9px 11px;
+      padding: 8px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.85rem;
-      color: var(--choco);
-      background: var(--bg-soft);
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: #FFFFFF;
     }
 
-    /* Store Info & Reviews Strip */
-    .info-section {
-      padding: 52px 0;
-    }
-
-    .info-grid {
+    .info-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 26px;
+      gap: 20px;
     }
 
-    .info-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .info-box h3 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-    }
-
-    .info-row {
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--text-body);
-    }
-
-    .info-row strong {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .map-embed {
-      width: 100%;
-      height: 240px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    /* Slide-over Cart Drawer */
+    /* Slide-out Cart Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(38, 20, 15, 0.55);
+      background: rgba(0, 0, 0, 0.5);
       display: none;
       justify-content: flex-end;
-      z-index: 150;
+      z-index: 200;
     }
 
     .drawer-backdrop.open {
       display: flex;
     }
 
-    .cart-drawer {
+    .drawer {
       width: 100%;
-      max-width: 420px;
-      background: #fff;
+      max-width: 400px;
+      background: #FFFFFF;
       height: 100%;
       display: flex;
       flex-direction: column;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
     }
 
     .drawer-head {
-      padding: 18px 20px;
+      padding: 16px 18px;
+      background: var(--mint-soft);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-weight: 700;
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 20px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 18px;
     }
 
     .drawer-foot {
-      padding: 18px 20px;
+      padding: 16px 18px;
       border-top: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: #FAFAFA;
     }
 
-    .order-note-box {
+    .summary-box {
       width: 100%;
-      min-height: 92px;
-      font-size: 0.78rem;
-      font-family: monospace;
+      min-height: 96px;
+      margin-top: 10px;
       padding: 8px;
+      font-family: monospace;
+      font-size: 0.76rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      margin-top: 10px;
-      background: #fff;
+    }
+
+    /* Modal (Login / Quick Preview) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 220;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-card);
+      max-width: 460px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     footer {
-      background: var(--choco);
-      color: #F4E8DF;
-      padding: 32px 0;
+      background: var(--mint-header);
+      color: var(--ink);
+      padding: 24px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
       font-size: 0.84rem;
     }
 
-    .footer-flex {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    @media (max-width: 1040px) {
-      .products-grid {
+    @media (max-width: 1120px) {
+      .categories-grid,
+      .items-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-      .studio-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
-    @media (max-width: 760px) {
-      .nav-menu,
-      .location-pill {
-        display: none;
+    @media (max-width: 768px) {
+      .top-header-row {
+        flex-wrap: wrap;
       }
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .search-wrap {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .sub-nav-links {
         gap: 14px;
+        font-size: 0.78rem;
       }
-      .info-grid {
-        grid-template-columns: 1fr;
+      .categories-grid,
+      .items-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-    }
-
-    @media (max-width: 480px) {
-      .products-grid,
-      .studio-grid {
+      .form-grid-4,
+      .info-two-col {
         grid-template-columns: 1fr;
       }
     }
@@ -684,436 +584,391 @@
 </head>
 <body>
 
-  <!-- Top Strip -->
-  <div class="announcement-bar">
-    Women-Owned Cake Business • Freshly Crafted in Oberoi Splendor, Jogeshwari East, Mumbai • Delivery &amp; Takeout Available
-  </div>
+  <!-- Header matching screenshot layout -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="top-header-row">
+        <a href="#top" class="logo-badge">Tempting cakes by Pooja</a>
 
-  <!-- Header -->
-  <header>
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-title">Tempting cakes by Pooja</span>
-        <span class="brand-sub">Fresh Cakes • Mumbai</span>
-      </a>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search for items, collections or pages"
+          />
+        </div>
 
-      <nav class="nav-menu">
-        <a href="#catalog" class="active">Cakes</a>
-        <a href="#add-photos">Upload Photos</a>
-        <a href="#store-info">Location &amp; Hours</a>
-      </nav>
+        <div class="header-right-actions">
+          <button type="button" class="login-btn" id="openLoginBtn">👤 <span id="loginLabel">Login</span></button>
+          <button type="button" class="cart-btn" id="openCartBtn">
+            <span>🛒 Cart</span>
+            <span class="cart-count-pill" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <div class="header-actions">
-        <span class="location-pill">📍 Jogeshwari East, Mumbai</span>
-        <button type="button" class="cart-trigger" id="openCartBtn">
-          <span>Order Box</span>
-          <span class="cart-badge" id="cartCountBadge">0</span>
-        </button>
+    <div class="sub-nav-row">
+      <div class="container sub-nav-links">
+        <a href="#top">Home</a>
+        <a href="#about-section">About Us</a>
+        <a href="#our-products">Products</a>
+        <a href="#all-items">Order Now</a>
+        <a href="#about-section">Contact</a>
+        <a href="#all-items" data-nav-cat="vegan">Vegan &amp; Guilt-Free</a>
+        <a href="#upload-section">Upload Photos</a>
+        <a href="#about-section">Oberoi Splendor</a>
       </div>
     </div>
   </header>
 
-  <!-- Collection Header -->
-  <section class="collection-hero" id="top">
+  <!-- "Our Products" 6-column category grid -->
+  <section class="section-block" id="our-products">
     <div class="container">
-      <div class="breadcrumb">Home / Collections / Cakes</div>
-      <h1>Our Cakes</h1>
-      <p>
-        Handcrafted celebration cakes, rich chocolate indulgences, mini bento boxes, and guilt-free
-        vegan cakes prepared fresh to order at Oberoi Splendor, Mumbai.
-      </p>
-      <div class="store-tags">
-        <span class="store-tag">Women-Owned</span>
-        <span class="store-tag">100% Eggless &amp; Regular</span>
-        <span class="store-tag">Vegan &amp; Guilt-Free Options</span>
-        <span class="store-tag">NFC Mobile &amp; UPI Payments</span>
+      <h1 class="section-title-center">Our Products</h1>
+
+      <div class="categories-grid" id="categoriesGrid">
+        <button type="button" class="category-tile active" data-cat="all">
+          <div class="category-tile-img">
+            <div class="logo-tile-placeholder"><span>Pooja's Cakes</span></div>
+          </div>
+          <div class="category-tile-label">All &amp; Specials</div>
+        </button>
+
+        <button type="button" class="category-tile" data-cat="christmas">
+          <div class="category-tile-img" id="catImgChristmas"></div>
+          <div class="category-tile-label">Holiday Specials</div>
+        </button>
+
+        <button type="button" class="category-tile" data-cat="combos">
+          <div class="category-tile-img" id="catImgCombos"></div>
+          <div class="category-tile-label">Combos &amp; Brownies</div>
+        </button>
+
+        <button type="button" class="category-tile" data-cat="vegan">
+          <div class="category-tile-img" id="catImgVegan"></div>
+          <div class="category-tile-label">Vegan &amp; Guilt-Free</div>
+        </button>
+
+        <button type="button" class="category-tile" data-cat="berry">
+          <div class="category-tile-img" id="catImgBerry"></div>
+          <div class="category-tile-label">Berry &amp; Cupcakes</div>
+        </button>
+
+        <button type="button" class="category-tile" data-cat="cakes">
+          <div class="category-tile-img" id="catImgCakes"></div>
+          <div class="category-tile-label">Cakes</div>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Filter & Sort Toolbar -->
-  <div class="toolbar">
-    <div class="container toolbar-inner">
-      <div class="filter-pills" id="filterPills">
-        <button class="pill-btn active" data-filter="all">All Cakes</button>
-        <button class="pill-btn" data-filter="chocolate">Chocolate</button>
-        <button class="pill-btn" data-filter="vegan">Vegan &amp; Guilt-Free</button>
-        <button class="pill-btn" data-filter="custom">Designer &amp; Celebration</button>
-        <button class="pill-btn" data-filter="bento">Bento &amp; Mini</button>
-      </div>
-
-      <div class="toolbar-right">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search cakes..." />
-        <select id="sortSelect" class="sort-select" aria-label="Sort cakes">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <!-- Product Catalog Grid -->
-  <main class="catalog-section" id="catalog">
+  <!-- Products & Cakes Grid -->
+  <section class="items-section" id="all-items">
     <div class="container">
-      <div class="results-meta">
-        <span id="productCountLabel">Showing 8 cakes</span>
-        <span>Open Mon–Sat: 9:00 AM – 6:00 PM (Sun Closed)</span>
+      <div class="items-topbar">
+        <div>
+          <strong id="activeCollectionTitle" style="font-size:1.05rem;">All Creations &amp; Cakes</strong>
+          <span id="activeCountText" style="font-size:0.82rem; color:var(--muted); margin-left:8px;"></span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn-add-item" id="showAllBtn">Show All</button>
+          <select id="sortSelect" style="padding:6px 10px; border:1px solid var(--border); border-radius:7px; font-size:0.82rem;">
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
       </div>
 
-      <div class="products-grid" id="productsGrid"></div>
+      <div class="items-grid" id="itemsGrid"></div>
     </div>
-  </main>
+  </section>
 
   <!-- Add Your Real Google Business Photos -->
-  <section class="photo-studio" id="add-photos">
+  <section class="soft-band" id="upload-section">
     <div class="container">
-      <div class="studio-card">
-        <h2>Add Your Cake Photos to This Catalog</h2>
-        <p>
-          Upload real photos saved from your Google Business Profile or phone gallery—they will
-          immediately appear in the cake cards above with weight, pricing, and "+ Add" order controls.
+      <div class="card-box">
+        <h2 style="font-size:1.35rem; font-weight:700;">Add Your Cake Photos to This Storefront</h2>
+        <p style="font-size:0.85rem; color:var(--text-sub); margin-top:4px;">
+          Upload photos from your phone or computer (including images saved from your Google Business Profile)
+          to add new items directly into the grid above.
         </p>
 
-        <form class="studio-grid" id="addCakeForm">
+        <form id="addItemForm" class="form-grid-4">
           <div class="field">
-            <label for="newTitle">Cake Name &amp; Weight *</label>
-            <input type="text" id="newTitle" placeholder="e.g., Belgian Truffle Cake [500g]" required />
+            <label for="itemTitle">Item Name *</label>
+            <input type="text" id="itemTitle" placeholder="e.g., Truffle Celebration Cake" required />
           </div>
 
           <div class="field">
-            <label for="newCategory">Category</label>
-            <select id="newCategory">
-              <option value="chocolate">Chocolate</option>
+            <label for="itemCat">Category</label>
+            <select id="itemCat">
+              <option value="cakes">Cakes</option>
               <option value="vegan">Vegan &amp; Guilt-Free</option>
-              <option value="custom">Designer &amp; Celebration</option>
-              <option value="bento">Bento &amp; Mini</option>
+              <option value="berry">Berry &amp; Cupcakes</option>
+              <option value="combos">Combos &amp; Brownies</option>
+              <option value="christmas">Holiday Specials</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="newPrice">Price (₹) *</label>
-            <input type="number" id="newPrice" min="250" step="5" value="850" required />
+            <label for="itemPrice">Price (₹) *</label>
+            <input type="number" id="itemPrice" min="150" step="5" value="890" required />
           </div>
 
           <div class="field">
-            <label for="newDiet">Dietary Badge</label>
-            <select id="newDiet">
-              <option value="Eggless">Eggless</option>
-              <option value="100% Vegan">100% Vegan</option>
+            <label for="itemDiet">Dietary Option</label>
+            <select id="itemDiet">
               <option value="Eggless & Regular">Eggless &amp; Regular</option>
+              <option value="100% Vegan">100% Vegan</option>
+              <option value="Eggless">Eggless</option>
             </select>
           </div>
 
           <div class="field" style="grid-column: span 2;">
-            <label for="newDesc">Description &amp; Allergen Info</label>
-            <input type="text" id="newDesc" placeholder="Layers, frosting notes, and allergens..." />
+            <label for="itemFile">Choose Photo File</label>
+            <input type="file" id="itemFile" accept="image/*" />
           </div>
 
-          <div class="field">
-            <label for="newFile">Upload Photo File</label>
-            <input type="file" id="newFile" accept="image/*" />
+          <div class="field" style="grid-column: span 2;">
+            <label for="itemUrl">Or Paste Direct Image URL</label>
+            <input type="url" id="itemUrl" placeholder="https://example.com/cake.jpg" />
           </div>
 
-          <div class="field">
-            <label for="newUrl">Or Image URL</label>
-            <input type="url" id="newUrl" placeholder="https://..." />
-          </div>
-
-          <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:4px;">
-            <button type="submit" class="add-btn" style="background:var(--choco); color:#fff;">+ Publish Cake Card</button>
-            <button type="button" class="pill-btn" id="resetCatalogBtn">Reset Default Cakes</button>
-            <span id="publishStatus" style="font-size:0.82rem; font-weight:600; color:var(--veg-green);"></span>
+          <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button type="submit" class="cart-btn">+ Add Item to Grid</button>
+            <button type="button" class="login-btn" id="resetItemsBtn">Reset Default Items</button>
+            <span id="uploadMsg" style="font-size:0.82rem; font-weight:700; color:#1E7E34;"></span>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Location, Hours & Customer Highlights -->
-  <section class="info-section" id="store-info">
-    <div class="container info-grid">
-      <div class="info-box">
-        <h3>Visit or Order from Oberoi Splendor</h3>
-        <div class="info-row">
-          <strong>Address</strong>
-          A-2001, Jogeshwari - Vikhroli Link Rd, Oberoi Splendor, Jogeshwari East, Mumbai, Maharashtra 400060
-        </div>
-        <div class="info-row">
-          <strong>Hours</strong>
-          Monday – Saturday: 9:00 AM – 6:00 PM • Sunday: Closed
-        </div>
-        <div class="info-row">
-          <strong>Services &amp; Payments</strong>
-          Delivery &amp; Takeout • NFC Mobile Payments &amp; UPI
-        </div>
-        <iframe
-          class="map-embed"
-          title="Tempting cakes by Pooja Map"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=72.8553%2C19.1357%2C72.8713%2C19.1457&layer=mapnik&marker=19.1407606%2C72.8633083"
-          loading="lazy"
-        ></iframe>
-      </div>
-
-      <div class="info-box">
-        <h3>Why Customers Love Tempting cakes by Pooja</h3>
-        <div class="info-row">
-          <strong>Fresh Custom Creations</strong>
-          "Cakes are freshly prepared to match custom themes and celebrations without being overly sweet."
-        </div>
-        <div class="info-row">
-          <strong>Guilt-Free Vegan Range</strong>
-          "Thoughtfully crafted vegan cakes with rich flavor and clean ingredients."
-        </div>
-        <div class="info-row">
-          <strong>Women-Owned Local Studio</strong>
-          "Personal attention to flavor balance, finishing details, and timely pickup or delivery across Jogeshwari East."
-        </div>
+  <!-- About, Location, Hours & Highlights -->
+  <section class="section-block" id="about-section">
+    <div class="container info-two-col">
+      <div class="card-box">
+        <h2 style="font-size:1.3rem; margin-bottom:10px;">Tempting cakes by Pooja — Location &amp; Hours</h2>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:8px;">
+          <strong>Address:</strong> A-2001, Jogeshwari - Vikhroli Link Rd, Oberoi Splendor, Jogeshwari East, Mumbai, Maharashtra 400060
+        </p>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:8px;">
+          <strong>Hours:</strong> Monday – Saturday, 9:00 AM – 6:00 PM (Sunday Closed)
+        </p>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:14px;">
+          <strong>Highlights:</strong> Women-Owned • Vegan &amp; Guilt-Free Options • Delivery &amp; Takeout • NFC Mobile Payments &amp; UPI
+        </p>
         <a
           href="https://www.google.com/maps/place/Tempting+cakes+by+Pooja/@19.1407656,72.8607334,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b77a24ef2751:0xf3595e264e8f290!8m2!3d19.1407606!4d72.8633083!16s%2Fg%2F11hz0jn9rn?hl=en&entry=ttu"
           target="_blank"
           rel="noopener noreferrer"
-          class="add-btn"
-          style="display:inline-block; margin-top:8px;"
+          class="btn-add-item"
+          style="display:inline-block;"
         >
-          View on Google Maps ↗
+          Open Google Maps Listing ↗
         </a>
+      </div>
+
+      <div class="card-box">
+        <h2 style="font-size:1.3rem; margin-bottom:10px;">Customer Favorites &amp; Reviews</h2>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:10px;">
+          ★★★★★ "Freshly made custom cakes with great presentation and balanced sweetness—our family loves ordering from Pooja."
+        </p>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:10px;">
+          ★★★★★ "The vegan and guilt-free options taste rich and indulgent without feeling heavy."
+        </p>
+        <iframe
+          title="Oberoi Splendor Jogeshwari East Map"
+          style="width:100%; height:170px; border:1px solid var(--border); border-radius:10px;"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=72.8553%2C19.1357%2C72.8713%2C19.1457&layer=mapnik&marker=19.1407606%2C72.8633083"
+          loading="lazy"
+        ></iframe>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <div class="container footer-flex">
-      <div>
-        <strong class="serif" style="font-size:1.25rem; color:#fff;">Tempting cakes by Pooja</strong>
-        <div>A-2001, Oberoi Splendor, JVLR, Jogeshwari East, Mumbai 400060</div>
-      </div>
-      <div>Mon–Sat: 9:00 AM – 6:00 PM • Women-Owned • Vegan &amp; Eggless Friendly</div>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+      <strong>Tempting cakes by Pooja • Oberoi Splendor, Jogeshwari East, Mumbai</strong>
+      <span>Mon–Sat: 9:00 AM – 6:00 PM • Women-Owned • Vegan &amp; Eggless Friendly</span>
     </div>
   </footer>
 
   <!-- Slide-out Cart Drawer -->
   <div class="drawer-backdrop" id="cartBackdrop">
-    <aside class="cart-drawer" aria-label="Your Cake Order">
+    <aside class="drawer" aria-label="Cart">
       <div class="drawer-head">
-        <strong class="serif" style="font-size:1.3rem;">Your Cake Order</strong>
-        <button type="button" class="pill-btn" id="closeCartBtn">Close ✕</button>
+        <span>Your Order Cart</span>
+        <button type="button" class="login-btn" id="closeCartBtn">✕</button>
       </div>
-
-      <div class="drawer-body" id="cartItemsContainer"></div>
-
+      <div class="drawer-body" id="cartBody"></div>
       <div class="drawer-foot">
-        <div class="field" style="margin-bottom:10px;">
-          <label for="fulfillmentMode">Fulfillment Mode</label>
-          <select id="fulfillmentMode">
-            <option value="Takeout — Oberoi Splendor, Jogeshwari East">Takeout — Oberoi Splendor (Free)</option>
-            <option value="Local Delivery — Jogeshwari East / Nearby Mumbai">Local Delivery — Nearby Mumbai</option>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="orderType">Pickup or Delivery</label>
+          <select id="orderType">
+            <option value="Takeout — Oberoi Splendor, Jogeshwari East">Takeout — Oberoi Splendor</option>
+            <option value="Delivery — Jogeshwari East / Nearby Mumbai">Delivery — Nearby Mumbai</option>
           </select>
         </div>
-
-        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem;">
-          <span>Estimated Subtotal</span>
-          <span id="cartTotalAmount">₹0</span>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1rem;">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
         </div>
-
-        <textarea id="cartOrderNote" class="order-note-box" readonly></textarea>
-
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <button type="button" class="add-btn" id="copyCartBtn" style="flex:1; background:var(--choco); color:#fff;">
-            Copy Order Summary
-          </button>
-        </div>
-        <div id="copyStatus" style="font-size:0.78rem; color:var(--veg-green); font-weight:600; margin-top:6px;"></div>
+        <textarea id="cartSummary" class="summary-box" readonly></textarea>
+        <button type="button" class="cart-btn" id="copyOrderBtn" style="width:100%; justify-content:center; margin-top:8px;">
+          Copy Order Summary
+        </button>
+        <div id="copyFeedback" style="font-size:0.78rem; font-weight:700; color:#1E7E34; margin-top:5px;"></div>
       </div>
     </aside>
   </div>
 
+  <!-- Login / Image Preview Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
   <script>
-    function cakeIllustration(bg, baseColor, dripColor, topperColor, label) {
+    function artSvg(bg, mainColor, accentColor, toppingColor, label) {
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-          <rect width="600" height="600" fill="${bg}"/>
-          <ellipse cx="300" cy="475" rx="185" ry="26" fill="#3B231C" opacity="0.12"/>
-          <rect x="145" y="454" width="310" height="18" rx="9" fill="#FFFFFF"/>
-          <rect x="170" y="275" width="260" height="182" rx="22" fill="${baseColor}"/>
-          <path d="M170 302 Q205 340 235 302 T300 302 T365 302 T430 302 L430 275 L170 275 Z" fill="${dripColor}"/>
-          <circle cx="240" cy="252" r="20" fill="${topperColor}"/>
-          <circle cx="300" cy="242" r="24" fill="#FFFDF9"/>
-          <circle cx="360" cy="254" r="19" fill="${topperColor}"/>
-          <text x="300" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#3B231C" opacity="0.72">${label}</text>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+          <rect width="500" height="500" fill="${bg}"/>
+          <ellipse cx="250" cy="400" rx="150" ry="20" fill="#171717" opacity="0.1"/>
+          <rect x="125" y="382" width="250" height="16" rx="8" fill="#FFFFFF"/>
+          <rect x="145" y="220" width="210" height="164" rx="20" fill="${mainColor}"/>
+          <path d="M145 245 Q175 278 200 245 T255 245 T310 245 T355 245 L355 220 L145 220 Z" fill="${accentColor}"/>
+          <circle cx="195" cy="200" r="16" fill="${toppingColor}"/>
+          <circle cx="250" cy="192" r="20" fill="${toppingColor}"/>
+          <circle cx="305" cy="202" r="16" fill="${toppingColor}"/>
+          <text x="250" y="452" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#171717" opacity="0.65">${label}</text>
         </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
     }
 
-    const INITIAL_PRODUCTS = [
-      {
-        id: "p1",
-        title: "Rich Dark Chocolate Truffle Cake [500g]",
-        category: "chocolate",
-        diet: "Eggless & Regular",
-        price: 795,
-        desc: "Classic moist dark chocolate sponge layered with smooth chocolate ganache and rich cocoa glaze.",
-        allergens: "Allergens: Wheat, Dairy, Soy (Eggless option available)",
-        img: cakeIllustration("#F7ECE3", "#4E271E", "#29120D", "#C88A55", "Dark Chocolate Truffle")
-      },
-      {
-        id: "p2",
-        title: "Guilt-Free Vegan Berry & Cacao Cake [500g]",
-        category: "vegan",
-        diet: "100% Vegan",
-        price: 925,
-        desc: "Plant-based cocoa sponge layered with vibrant mixed berry compote and velvety dairy-free mousse.",
-        allergens: "Allergens: Gluten, Soy • 100% Dairy-Free & Egg-Free",
-        img: cakeIllustration("#FAEBEE", "#5E322C", "#B84760", "#E28598", "Vegan Berry & Cacao")
-      },
-      {
-        id: "p3",
-        title: "Floral Pastel Celebration Cake [1 Kg]",
-        category: "custom",
-        diet: "Eggless & Regular",
-        price: 1450,
-        desc: "Hand-piped pastel buttercream finish customized for birthdays, anniversaries, and intimate milestones.",
-        allergens: "Allergens: Wheat, Dairy, Soy (Custom flavors available)",
-        img: cakeIllustration("#FDF1E8", "#F6D5C6", "#FFFFFF", "#B96957", "Pastel Celebration")
-      },
-      {
-        id: "p4",
-        title: "Heart-Shaped Bento Celebration Cake [350g]",
-        category: "bento",
-        diet: "Eggless",
-        price: 495,
-        desc: "Compact, gift-ready mini bento cake with personalized message piping for cozy celebrations.",
-        allergens: "Allergens: Wheat, Dairy, Soy",
-        img: cakeIllustration("#F9EFE6", "#FFF8F3", "#D98A7C", "#B35547", "Mini Bento Cake")
-      },
-      {
-        id: "p5",
-        title: "Vegan Roasted Hazelnut Mocha Cake [500g]",
-        category: "vegan",
-        diet: "100% Vegan",
-        price: 975,
-        desc: "Espresso-kissed vegan sponge with roasted hazelnut crunch and silky plant-based chocolate frosting.",
-        allergens: "Allergens: Gluten, Tree Nuts, Soy • 100% Vegan",
-        img: cakeIllustration("#F4EAE0", "#6B4437", "#38211A", "#C49A6C", "Vegan Hazelnut Mocha")
-      },
-      {
-        id: "p6",
-        title: "Belgian Chocolate Hazelnut Crunch [550g]",
-        category: "chocolate",
-        diet: "Eggless & Regular",
-        price: 1150,
-        desc: "Decadent chocolate sponge layered with hazelnut praline buttercream, ganache, and roasted nuts.",
-        allergens: "Allergens: Wheat, Dairy, Tree Nuts, Soy",
-        img: cakeIllustration("#F6E7DC", "#47231A", "#24100B", "#D4A373", "Hazelnut Crunch")
-      },
-      {
-        id: "p7",
-        title: "Bespoke Theme Designer Cake [1.5 Kg]",
-        category: "custom",
-        diet: "Eggless & Regular",
-        price: 2100,
-        desc: "Tailored multi-flavor celebration centerpiece designed around your event palette and custom message.",
-        allergens: "Allergens: Wheat, Dairy, Soy",
-        img: cakeIllustration("#F8EDE5", "#E8C3B2", "#B76E5D", "#F4DFD6", "Theme Designer Cake")
-      },
-      {
-        id: "p8",
-        title: "Assorted Bento Tasting Duo [2 x 250g]",
-        category: "bento",
-        diet: "Eggless",
-        price: 750,
-        desc: "Pair of two mini cakes—choose between Dutch Truffle, Red Velvet, or Fresh Berry Cream.",
-        allergens: "Allergens: Wheat, Dairy, Soy",
-        img: cakeIllustration("#F7EFE8", "#613329", "#F3D3C8", "#A95C4A", "Bento Tasting Duo")
-      }
+    const IMG_HOLIDAY = artSvg("#EEF5F1", "#4A2C23", "#2A1610", "#D94E4F", "Holiday Cake");
+    const IMG_COMBOS = artSvg("#FCEEE9", "#3D2119", "#C48A5A", "#FFFDF9", "Brownie Combo");
+    const IMG_FESTIVE = artSvg("#F7F3EE", "#E6C9A8", "#4E8C5A", "#C84B4B", "Festive Cake");
+    const IMG_BERRY = artSvg("#FCE8EE", "#3B1E18", "#D9385A", "#FF6B88", "Berry Special");
+    const IMG_CAKES = artSvg("#EAF3FA", "#F7E2A6", "#E5A93C", "#FFFFFF", "Classic Cake");
+    const IMG_REDVELVET = artSvg("#F8F4F2", "#B81D38", "#FFFFFF", "#D62846", "Red Velvet");
+    const IMG_BROWNIE = artSvg("#F6EFEA", "#381D16", "#210F0A", "#C69C6D", "Walnut Brownie");
+    const IMG_CUPCAKE = artSvg("#FDECEF", "#52281E", "#381912", "#D49B6A", "Choco Cupcake");
+
+    document.getElementById("catImgChristmas").innerHTML = `<img src="${IMG_HOLIDAY}" alt="Holiday Specials" />`;
+    document.getElementById("catImgCombos").innerHTML = `<img src="${IMG_COMBOS}" alt="Combos & Brownies" />`;
+    document.getElementById("catImgVegan").innerHTML = `<img src="${IMG_FESTIVE}" alt="Vegan & Guilt-Free" />`;
+    document.getElementById("catImgBerry").innerHTML = `<img src="${IMG_BERRY}" alt="Berry & Cupcakes" />`;
+    document.getElementById("catImgCakes").innerHTML = `<img src="${IMG_CAKES}" alt="Cakes" />`;
+
+    const DEFAULT_ITEMS = [
+      { id: "i1", name: "Festive Plum & Almond Cake", cat: "christmas", diet: "Eggless & Regular", weight: "500g", price: 890, img: IMG_HOLIDAY },
+      { id: "i2", name: "Brownie & Beverage Combo", cat: "combos", diet: "Eggless", weight: "Combo Box", price: 540, img: IMG_COMBOS },
+      { id: "i3", name: "Guilt-Free Vegan Celebration Cake", cat: "vegan", diet: "100% Vegan", weight: "500g", price: 960, img: IMG_FESTIVE },
+      { id: "i4", name: "Fresh Berry Chocolate Cake", cat: "berry", diet: "Eggless & Regular", weight: "500g", price: 1050, img: IMG_BERRY },
+      { id: "i5", name: "Pineapple Cream Celebration Cake", cat: "cakes", diet: "Eggless & Regular", weight: "500g", price: 780, img: IMG_CAKES },
+      { id: "i6", name: "Dutch Truffle Layer Cake", cat: "cakes", diet: "Eggless & Regular", weight: "500g", price: 850, img: IMG_BROWNIE },
+      { id: "i7", name: "Red Velvet Cream Slice & Cake", cat: "cakes", diet: "Eggless", weight: "500g", price: 820, img: IMG_REDVELVET },
+      { id: "i8", name: "Fudgy Walnut Brownie Stack", cat: "combos", diet: "Eggless", weight: "Box of 4", price: 460, img: IMG_BROWNIE },
+      { id: "i9", name: "Chocolate Swirl Cupcake (Pair)", cat: "berry", diet: "Eggless & Regular", weight: "2 pcs", price: 290, img: IMG_CUPCAKE },
+      { id: "i10", name: "Vegan Hazelnut Mocha Cake", cat: "vegan", diet: "100% Vegan", weight: "500g", price: 990, img: IMG_CUPCAKE },
+      { id: "i11", name: "Custom Designer Birthday Cake", cat: "cakes", diet: "Eggless & Regular", weight: "1 Kg", price: 1490, img: IMG_FESTIVE },
+      { id: "i12", name: "Strawberry Cream Indulgence", cat: "berry", diet: "Eggless & Regular", weight: "500g", price: 950, img: IMG_BERRY }
     ];
 
-    const STORAGE_KEY = "pooja_theobroma_style_catalog_v1";
-    let products = loadProducts();
+    const STORE_KEY = "pooja_storefront_screenshot_v1";
+    let items = loadItems();
     let cart = {};
-    let currentFilter = "all";
+    let activeCat = "all";
 
-    function loadProducts() {
+    function loadItems() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return [...INITIAL_PRODUCTS];
-        const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...INITIAL_PRODUCTS];
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return [...DEFAULT_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ITEMS];
       } catch {
-        return [...INITIAL_PRODUCTS];
+        return [...DEFAULT_ITEMS];
       }
     }
 
-    function saveProducts(list) {
+    function saveItems(list) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (err) {
-        console.warn("LocalStorage full:", err);
+        localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn("Storage limit:", e);
       }
     }
 
-    function esc(text) {
-      return String(text)
+    function esc(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function renderCatalog() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const catLabels = {
+      all: "All Creations & Cakes",
+      christmas: "Holiday Specials",
+      combos: "Combos & Brownies",
+      vegan: "Vegan & Guilt-Free",
+      berry: "Berry & Cupcakes",
+      cakes: "Cakes"
+    };
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sort = document.getElementById("sortSelect").value;
 
-      let list = products.filter((p) => {
-        const matchCat = currentFilter === "all" || p.category === currentFilter;
-        const matchQuery =
-          !query ||
-          p.title.toLowerCase().includes(query) ||
-          p.desc.toLowerCase().includes(query) ||
-          p.diet.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+      let list = items.filter((it) => {
+        const catOk = activeCat === "all" || it.cat === activeCat;
+        const qOk =
+          !q ||
+          it.name.toLowerCase().includes(q) ||
+          it.diet.toLowerCase().includes(q) ||
+          it.cat.toLowerCase().includes(q);
+        return catOk && qOk;
       });
 
-      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "low") list.sort((a, b) => a.price - b.price);
+      if (sort === "high") list.sort((a, b) => b.price - a.price);
 
-      document.getElementById("productCountLabel").textContent = `Showing ${list.length} cake${list.length === 1 ? "" : "s"}`;
+      document.getElementById("activeCollectionTitle").textContent = catLabels[activeCat] || "Products";
+      document.getElementById("activeCountText").textContent = `(${list.length} items)`;
 
-      const grid = document.getElementById("productsGrid");
+      const grid = document.getElementById("itemsGrid");
       if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-body);">No cakes match your current filter. Try another category.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted);">No items found.</p>`;
         return;
       }
 
       grid.innerHTML = list
-        .map((p) => {
-          const isVegan = p.diet.toLowerCase().includes("vegan");
-          const qty = cart[p.id] || 0;
+        .map((it) => {
+          const qty = cart[it.id] || 0;
           return `
-            <article class="product-card">
-              <div class="product-thumb">
-                <span class="diet-mark ${isVegan ? "vegan" : ""}">
-                  <span class="veg-square"></span> ${esc(p.diet)}
-                </span>
-                <img src="${p.img}" alt="${esc(p.title)}" loading="lazy" />
+            <article class="item-card">
+              <div class="item-img-box" data-preview-id="${it.id}">
+                <span class="diet-tag">${esc(it.diet)}</span>
+                <img src="${it.img}" alt="${esc(it.name)}" loading="lazy" />
               </div>
-              <div class="product-info">
+              <div class="item-body">
                 <div>
-                  <h2 class="product-title">${esc(p.title)}</h2>
-                  <p class="product-desc" id="desc-${p.id}">${esc(p.desc)}</p>
-                  <button type="button" class="read-more-btn" data-toggle-desc="${p.id}">Read more</button>
-                  <div class="allergen-note">${esc(p.allergens)}</div>
+                  <div class="item-name">${esc(it.name)}</div>
+                  <div class="item-meta">${esc(it.weight)} • ${esc(it.diet)}</div>
                 </div>
-                <div class="product-footer">
-                  <span class="product-price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                <div class="item-bottom">
+                  <span class="item-price">₹${Number(it.price).toLocaleString("en-IN")}</span>
                   ${
                     qty === 0
-                      ? `<button type="button" class="add-btn" data-add="${p.id}">+ Add</button>`
-                      : `<div class="qty-stepper">
-                          <button type="button" data-dec="${p.id}" aria-label="Decrease">−</button>
+                      ? `<button type="button" class="btn-add-item" data-add-id="${it.id}">+ Add</button>`
+                      : `<div class="stepper">
+                          <button type="button" data-dec-id="${it.id}">−</button>
                           <span>${qty}</span>
-                          <button type="button" data-inc="${p.id}" aria-label="Increase">+</button>
+                          <button type="button" data-inc-id="${it.id}">+</button>
                         </div>`
                   }
                 </div>
@@ -1124,89 +979,229 @@
         .join("");
     }
 
-    function updateCartUI() {
-      const ids = Object.keys(cart).filter((id) => cart[id] > 0);
-      const totalItems = ids.reduce((sum, id) => sum + cart[id], 0);
-      document.getElementById("cartCountBadge").textContent = totalItems;
+    function updateCart() {
+      const ids = Object.keys(cart).filter((k) => cart[k] > 0);
+      const count = ids.reduce((s, k) => s + cart[k], 0);
+      document.getElementById("cartCount").textContent = count;
 
-      const container = document.getElementById("cartItemsContainer");
-      const mode = document.getElementById("fulfillmentMode").value;
+      const body = document.getElementById("cartBody");
+      const mode = document.getElementById("orderType").value;
 
       if (!ids.length) {
-        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Your order box is empty. Click "+ Add" on any cake to begin.</p>`;
-        document.getElementById("cartTotalAmount").textContent = "₹0";
-        document.getElementById("cartOrderNote").value = "No cakes selected yet.";
+        body.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Cart is empty. Click "+ Add" on any cake or item.</p>`;
+        document.getElementById("cartTotal").textContent = "₹0";
+        document.getElementById("cartSummary").value = "No items selected.";
         return;
       }
 
-      let total = 0;
-      const summaryLines = [
-        "Order Inquiry — Tempting cakes by Pooja",
-        "Location: A-2001, Oberoi Splendor, Jogeshwari East, Mumbai",
-        `Fulfillment: ${mode}`,
-        "Items:"
+      let sum = 0;
+      const lines = [
+        "Order — Tempting cakes by Pooja",
+        "A-2001, Oberoi Splendor, Jogeshwari East, Mumbai",
+        `Mode: ${mode}`
       ];
 
-      container.innerHTML = ids
+      body.innerHTML = ids
         .map((id) => {
-          const item = products.find((p) => p.id === id);
-          if (!item) return "";
-          const qty = cart[id];
-          const lineTotal = item.price * qty;
-          total += lineTotal;
-          summaryLines.push(`- ${item.title} (${item.diet}) x ${qty} = ₹${lineTotal.toLocaleString("en-IN")}`);
+          const it = items.find((x) => x.id === id);
+          if (!it) return "";
+          const q = cart[id];
+          const lineAmt = it.price * q;
+          sum += lineAmt;
+          lines.push(`• ${it.name} (${it.weight}) x ${q} = ₹${lineAmt.toLocaleString("en-IN")}`);
           return `
-            <div class="cart-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:8px;">
               <div>
-                <div style="font-weight:700; font-size:0.9rem;">${esc(item.title)}</div>
-                <div style="font-size:0.78rem; color:var(--text-muted);">${esc(item.diet)} • ₹${item.price} each</div>
+                <div style="font-size:0.86rem; font-weight:700;">${esc(it.name)}</div>
+                <div style="font-size:0.75rem; color:var(--muted);">₹${it.price} each</div>
               </div>
-              <div class="qty-stepper">
-                <button type="button" data-dec="${item.id}">−</button>
-                <span>${qty}</span>
-                <button type="button" data-inc="${item.id}">+</button>
+              <div class="stepper">
+                <button type="button" data-dec-id="${it.id}">−</button>
+                <span>${q}</span>
+                <button type="button" data-inc-id="${it.id}">+</button>
               </div>
             </div>
           `;
         })
         .join("");
 
-      summaryLines.push(`Estimated Total: ₹${total.toLocaleString("en-IN")}`);
-      document.getElementById("cartTotalAmount").textContent = `₹${total.toLocaleString("en-IN")}`;
-      document.getElementById("cartOrderNote").value = summaryLines.join("\n");
+      lines.push(`Total: ₹${sum.toLocaleString("en-IN")}`);
+      document.getElementById("cartTotal").textContent = `₹${sum.toLocaleString("en-IN")}`;
+      document.getElementById("cartSummary").value = lines.join("\n");
     }
 
-    document.getElementById("productsGrid").addEventListener("click", (e) => {
-      const readBtn = e.target.closest("[data-toggle-desc]");
-      if (readBtn) {
-        const descEl = document.getElementById("desc-" + readBtn.dataset.toggleDesc);
-        const expanded = descEl.classList.toggle("expanded");
-        readBtn.textContent = expanded ? "Read less" : "Read more";
-        return;
-      }
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderGrid();
+      updateCart();
+    }
 
-      const addBtn = e.target.closest("[data-add]");
-      if (addBtn) {
-        const id = addBtn.dataset.add;
-        cart[id] = (cart[id] || 0) + 1;
-        renderCatalog();
-        updateCartUI();
-        return;
-      }
+    document.getElementById("categoriesGrid").addEventListener("click", (e) => {
+      const tile = e.target.closest(".category-tile");
+      if (!tile) return;
+      document.querySelectorAll(".category-tile").forEach((t) => t.classList.remove("active"));
+      tile.classList.add("active");
+      activeCat = tile.dataset.cat;
+      renderGrid();
+      document.getElementById("all-items").scrollIntoView({ behavior: "smooth" });
+    });
 
-      const incBtn = e.target.closest("[data-inc]");
-      if (incBtn) {
-        const id = incBtn.dataset.inc;
-        cart[id] = (cart[id] || 0) + 1;
-        renderCatalog();
-        updateCartUI();
-        return;
-      }
+    document.querySelectorAll("[data-nav-cat]").forEach((link) => {
+      link.addEventListener("click", () => {
+        activeCat = link.dataset.navCat;
+        document.querySelectorAll(".category-tile").forEach((t) => {
+          t.classList.toggle("active", t.dataset.cat === activeCat);
+        });
+        renderGrid();
+      });
+    });
 
-      const decBtn = e.target.closest("[data-dec]");
-      if (decBtn) {
-        const id = decBtn.dataset.dec;
-        cart[id] = Math.max(0, (cart[id] || 0) - 1);
-        if (cart[id] === 0) delete cart[id];
-        renderCatalog();
-        update
+    document.getElementById("showAllBtn").addEventListener("click", () => {
+      activeCat = "all";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".category-tile").forEach((t) => {
+        t.classList.toggle("active", t.dataset.cat === "all");
+      });
+      renderGrid();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.getElementById("sortSelect").addEventListener("change", renderGrid);
+    document.getElementById("orderType").addEventListener("change", updateCart);
+
+    document.addEventListener("click", (e) => {
+      const addEl = e.target.closest("[data-add-id]");
+      if (addEl) changeQty(addEl.dataset.addId, 1);
+
+      const incEl = e.target.closest("[data-inc-id]");
+      if (incEl) changeQty(incEl.dataset.incId, 1);
+
+      const decEl = e.target.closest("[data-dec-id]");
+      if (decEl) changeQty(decEl.dataset.decId, -1);
+
+      const prevEl = e.target.closest("[data-preview-id]");
+      if (prevEl) {
+        const it = items.find((x) => x.id === prevEl.dataset.previewId);
+        if (!it) return;
+        const modalCard = document.getElementById("modalCard");
+        modalCard.innerHTML = `
+          <img src="${it.img}" alt="${esc(it.name)}" style="width:100%; max-height:320px; object-fit:cover; display:block;" />
+          <div style="padding:16px;">
+            <div style="font-weight:700; font-size:1.05rem;">${esc(it.name)}</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:4px 0 12px;">${esc(it.weight)} • ${esc(it.diet)} • ₹${it.price}</div>
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <button type="button" class="cart-btn" id="modalAddBtn">+ Add to Cart</button>
+              <button type="button" class="login-btn" id="modalCloseBtn">Close</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.getElementById("modalAddBtn").onclick = () => {
+          changeQty(it.id, 1);
+          document.getElementById("modalBackdrop").classList.remove("open");
+        };
+        document.getElementById("modalCloseBtn").onclick = () => {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        };
+      }
+    });
+
+    // Cart Drawer
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      updateCart();
+      cartBackdrop.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("cartSummary").value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById("copyFeedback").textContent = "Copied order summary!";
+      } catch {
+        document.getElementById("cartSummary").select();
+        document.execCommand("copy");
+        document.getElementById("copyFeedback").textContent = "Copied order summary!";
+      }
+    });
+
+    // Simple Customer Login Modal
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      const modalCard = document.getElementById("modalCard");
+      modalCard.innerHTML = `
+        <div style="padding:20px;">
+          <h3 style="font-size:1.15rem; margin-bottom:6px;">Customer Sign In</h3>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">Enter your name or mobile to personalize your order note.</p>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="loginGuestName">Name</label>
+            <input type="text" id="loginGuestName" placeholder="Your name" />
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button type="button" class="login-btn" id="cancelLoginBtn">Cancel</button>
+            <button type="button" class="cart-btn" id="saveLoginBtn">Save</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("cancelLoginBtn").onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
+      document.getElementById("saveLoginBtn").onclick = () => {
+        const val = document.getElementById("loginGuestName").value.trim();
+        if (val) document.getElementById("loginLabel").textContent = val;
+        document.getElementById("modalBackdrop").classList.remove("open");
+      };
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("open");
+    });
+
+    // Add Photo Item
+    document.getElementById("addItemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("itemTitle").value.trim();
+      const cat = document.getElementById("itemCat").value;
+      const price = Number(document.getElementById("itemPrice").value) || 850;
+      const diet = document.getElementById("itemDiet").value;
+      const file = document.getElementById("itemFile").files[0];
+      const url = document.getElementById("itemUrl").value.trim();
+
+      const done = (imgSrc) => {
+        items = [
+          { id: "i" + Date.now(), name, cat, diet, weight: "Custom", price, img: imgSrc },
+          ...items
+        ];
+        saveItems(items);
+        renderGrid();
+        document.getElementById("uploadMsg").textContent = `Added "${name}"!`;
+        e.target.reset();
+      };
+
+      if (file) {
+        const r = new FileReader();
+        r.onload = () => done(r.result);
+        r.readAsDataURL(file);
+      } else if (url) {
+        done(url);
+      } else {
+        document.getElementById("uploadMsg").textContent = "Please pick a photo or paste an image URL.";
+      }
+    });
+
+    document.getElementById("resetItemsBtn").addEventListener("click", () => {
+      items = [...DEFAULT_ITEMS];
+      saveItems(items);
+      renderGrid();
+      document.getElementById("uploadMsg").textContent = "Default items restored.";
+    });
+
+    renderGrid();
+    updateCart();
+  </script>
+</body>
+</html>
