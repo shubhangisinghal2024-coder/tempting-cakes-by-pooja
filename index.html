@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tempting cakes by Pooja | Custom, Eggless & Vegan Cakes in Mumbai</title>
+  <title>Order Fresh Cakes Online | Tempting cakes by Pooja — Mumbai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #FDF8F4;
-      --bg-warm: #F6ECE4;
-      --surface: #FFFFFF;
-      --choco: #2E1914;
-      --choco-soft: #593A32;
-      --muted: #7B635B;
-      --rose-gold: #B76E5D;
-      --rose-gold-dark: #945243;
-      --gold-accent: #D4A373;
-      --border: #EADAD0;
-      --success: #2D6A4F;
-      --shadow-sm: 0 6px 20px rgba(46, 25, 20, 0.06);
-      --shadow-md: 0 14px 36px rgba(46, 25, 20, 0.10);
-      --radius-sm: 10px;
-      --radius-md: 18px;
-      --radius-lg: 26px;
+      --bg-page: #FFFFFF;
+      --bg-soft: #FAF6F2;
+      --bg-banner: #F5EBE1;
+      --bg-card-img: #F8F3EE;
+      --choco: #3B231C;
+      --choco-dark: #26140F;
+      --text-body: #5C4740;
+      --text-muted: #8A756E;
+      --accent: #A95C4A;
+      --accent-hover: #8C4737;
+      --veg-green: #1E7E34;
+      --vegan-teal: #1D6F5C;
+      --border: #EAE0D8;
+      --shadow-card: 0 4px 16px rgba(59, 35, 28, 0.05);
+      --shadow-hover: 0 10px 26px rgba(59, 35, 28, 0.10);
+      --radius: 12px;
     }
 
     * {
@@ -33,22 +33,16 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
+      background: var(--bg-page);
       color: var(--choco);
-      line-height: 1.6;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-font {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
     }
 
     a {
@@ -56,62 +50,41 @@
       text-decoration: none;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
+    button {
+      font-family: inherit;
+      cursor: pointer;
     }
 
     .container {
-      width: 100%;
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Top Bar */
-    .top-strip {
+    /* Top Announcement Bar */
+    .announcement-bar {
       background: var(--choco);
-      color: #F9EFE8;
-      font-size: 0.84rem;
-      padding: 8px 0;
+      color: #FDF7F2;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.02em;
     }
 
-    .top-strip-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .top-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .top-badges span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Header / Nav */
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(253, 248, 244, 0.94);
-      backdrop-filter: blur(12px);
+      z-index: 90;
+      background: #FFFFFF;
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      height: 72px;
       gap: 16px;
     }
 
@@ -120,458 +93,416 @@
       flex-direction: column;
     }
 
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--choco);
-      line-height: 1.05;
+      line-height: 1.1;
     }
 
-    .brand-tag {
-      font-size: 0.72rem;
+    .brand-sub {
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--rose-gold);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
       margin-top: 2px;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
       gap: 24px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--choco-soft);
-    }
-
-    .nav-links a:hover {
-      color: var(--rose-gold);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-weight: 600;
       font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      color: var(--text-body);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-dark));
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(183, 110, 93, 0.28);
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--accent);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(148, 82, 67, 0.35);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--choco);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--rose-gold);
-      color: var(--rose-gold);
-      background: rgba(183, 110, 93, 0.05);
-    }
-
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.82rem;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 54px 0 64px;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(212, 163, 115, 0.20), transparent 45%),
-        radial-gradient(circle at 12% 80%, rgba(183, 110, 93, 0.14), transparent 45%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 38px;
-      align-items: center;
-    }
-
-    .eyebrow-row {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .pill {
+    .location-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: var(--bg-warm);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--choco-soft);
-    }
-
-    .pill.accent {
-      background: rgba(183, 110, 93, 0.12);
-      border-color: rgba(183, 110, 93, 0.35);
-      color: var(--rose-gold-dark);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 3.85rem);
-      line-height: 1.05;
       color: var(--choco);
-      margin-bottom: 16px;
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--rose-gold-dark);
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--choco);
+      color: #fff;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
     }
 
-    .hero p {
-      font-size: 1.02rem;
-      color: var(--choco-soft);
-      max-width: 580px;
-      margin-bottom: 24px;
+    .cart-trigger:hover {
+      background: var(--accent);
     }
 
-    .hero-actions {
+    .cart-badge {
+      background: #fff;
+      color: var(--choco);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Collection Banner (Theobroma style) */
+    .collection-hero {
+      background: linear-gradient(180deg, var(--bg-banner) 0%, var(--bg-soft) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 32px;
+      text-align: center;
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .collection-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--choco);
+      margin-bottom: 8px;
+    }
+
+    .collection-hero p {
+      max-width: 650px;
+      margin: 0 auto 14px;
+      font-size: 0.94rem;
+      color: var(--text-body);
+    }
+
+    .store-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .hero-meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .meta-box strong {
-      display: block;
-      font-size: 0.95rem;
+    .store-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--choco);
     }
 
-    .meta-box span {
-      font-size: 0.8rem;
-      color: var(--muted);
+    /* Filter & Sort Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 72px;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
     }
 
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-showcase {
-      position: relative;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 4 / 4.3;
-      background: var(--bg-warm);
-    }
-
-    .hero-showcase img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-card-caption {
-      padding: 14px 6px 4px;
+    .toolbar-inner {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
 
-    .hero-card-caption h3 {
-      font-size: 1.35rem;
-      line-height: 1.15;
-    }
-
-    .hero-card-caption p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 2px 0 0;
-    }
-
-    .price-tag {
-      background: var(--bg-warm);
-      color: var(--choco);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      white-space: nowrap;
-      border: 1px solid var(--border);
-    }
-
-    /* Sections */
-    section {
-      padding: 68px 0;
-    }
-
-    .section-alt {
-      background: var(--bg-warm);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--rose-gold-dark);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(2rem, 3.6vw, 2.7rem);
-      line-height: 1.1;
-      color: var(--choco);
-    }
-
-    .section-head p {
-      max-width: 470px;
-      font-size: 0.94rem;
-      color: var(--choco-soft);
-    }
-
-    /* Highlights Strip */
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .highlight-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(183, 110, 93, 0.12);
-      color: var(--rose-gold-dark);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-      font-weight: 700;
-    }
-
-    .highlight-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
-
-    .highlight-card p {
-      font-size: 0.88rem;
-      color: var(--choco-soft);
-    }
-
-    /* Gallery & Photo Manager */
-    .filter-bar {
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
     }
 
-    .filter-btn {
-      padding: 8px 16px;
+    .pill-btn {
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--choco-soft);
-      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text-body);
+      font-size: 0.82rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
+    .pill-btn:hover {
+      border-color: var(--choco);
+      color: var(--choco);
+    }
+
+    .pill-btn.active {
       background: var(--choco);
       color: #fff;
       border-color: var(--choco);
     }
 
-    .gallery-grid {
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input,
+    .sort-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--choco);
+      background: #fff;
+    }
+
+    /* Product Grid (4 columns like Theobroma collections) */
+    .catalog-section {
+      padding: 34px 0 56px;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 22px;
     }
 
-    .cake-card {
-      background: var(--surface);
+    .product-card {
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cake-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
     }
 
-    .cake-img-wrap {
+    .product-thumb {
       position: relative;
-      aspect-ratio: 4 / 3;
-      background: var(--bg-warm);
+      aspect-ratio: 1 / 1;
+      background: var(--bg-card-img);
       overflow: hidden;
       cursor: pointer;
     }
 
-    .cake-img-wrap img {
+    .product-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.35s ease;
     }
 
-    .cake-card:hover .cake-img-wrap img {
+    .product-card:hover .product-thumb img {
       transform: scale(1.04);
     }
 
-    .badge-diet {
+    /* FSSAI-style Veg / Vegan indicator badge */
+    .diet-mark {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--choco);
-      border: 1px solid var(--border);
-      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--veg-green);
     }
 
-    .badge-diet.vegan {
-      color: var(--success);
-      border-color: rgba(45, 106, 79, 0.3);
+    .diet-mark.vegan {
+      color: var(--vegan-teal);
     }
 
-    .cake-body {
-      padding: 16px 18px 18px;
+    .veg-square {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid currentColor;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .veg-square::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .product-info {
+      padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
-      gap: 12px;
     }
 
-    .cake-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .cake-body h3 {
-      font-size: 1.38rem;
-      line-height: 1.15;
-    }
-
-    .cake-price {
+    .product-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--rose-gold-dark);
-      white-space: nowrap;
+      color: var(--choco);
+      margin-bottom: 6px;
+      line-height: 1.35;
     }
 
-    .cake-desc {
-      font-size: 0.86rem;
-      color: var(--choco-soft);
+    .product-desc {
+      font-size: 0.81rem;
+      color: var(--text-body);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-desc.expanded {
+      -webkit-line-clamp: unset;
+    }
+
+    .read-more-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 0 0;
+      text-align: left;
+    }
+
+    .allergen-note {
+      font-size: 0.73rem;
+      color: var(--text-muted);
       margin-top: 6px;
     }
 
-    .cake-actions {
+    .product-footer {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .photo-uploader-box {
-      margin-top: 32px;
-      background: var(--surface);
-      border: 1.5px dashed var(--rose-gold);
-      border-radius: var(--radius-md);
-      padding: 22px;
+    .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--choco);
     }
 
-    .photo-uploader-box h3 {
-      font-size: 1.45rem;
-      margin-bottom: 4px;
+    .add-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--choco);
+      background: #fff;
+      color: var(--choco);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
     }
 
-    .photo-uploader-box > p {
+    .add-btn:hover {
+      background: var(--choco);
+      color: #fff;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--choco);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--choco);
+      color: #fff;
+    }
+
+    .qty-stepper button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .qty-stepper span {
+      padding: 0 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Photo Manager Section */
+    .photo-studio {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .studio-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .studio-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .studio-card > p {
       font-size: 0.88rem;
-      color: var(--choco-soft);
-      margin-bottom: 16px;
+      color: var(--text-body);
+      margin-bottom: 18px;
     }
 
-    .uploader-form {
+    .studio-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      align-items: end;
     }
 
     .field {
@@ -583,313 +514,169 @@
     .field label {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--choco-soft);
+      color: var(--text-body);
     }
 
     .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+    .field select {
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      background: var(--bg-cream);
+      border-radius: 8px;
+      font-size: 0.85rem;
       color: var(--choco);
-      font-family: inherit;
-      font-size: 0.88rem;
+      background: var(--bg-soft);
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--rose-gold);
-      background: #fff;
+    /* Store Info & Reviews Strip */
+    .info-section {
+      padding: 52px 0;
     }
 
-    /* Order Builder */
-    .order-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .panel h3 {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-    }
-
-    .panel-sub {
-      font-size: 0.88rem;
-      color: var(--choco-soft);
-      margin-bottom: 20px;
-    }
-
-    .form-row {
+    .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 26px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .summary-box {
-      background: var(--bg-warm);
+    .info-box {
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      margin: 18px 0;
+      border-radius: var(--radius);
+      padding: 24px;
     }
 
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
+    .info-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      margin-bottom: 12px;
       font-size: 0.9rem;
-      margin-bottom: 8px;
-      color: var(--choco-soft);
+      color: var(--text-body);
     }
 
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--choco);
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .order-preview {
-      width: 100%;
-      min-height: 112px;
-      font-family: monospace;
-      font-size: 0.82rem;
-      background: var(--bg-cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      color: var(--choco);
-      margin-top: 12px;
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--success);
-      font-weight: 600;
-      min-height: 20px;
-    }
-
-    /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .review-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stars {
-      color: #D98A2B;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-    }
-
-    .review-card p {
-      font-size: 0.9rem;
-      color: var(--choco-soft);
-      font-style: italic;
-      margin-bottom: 14px;
-    }
-
-    .reviewer {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--choco);
-    }
-
-    .reviewer span {
+    .info-row strong {
       display: block;
-      font-weight: 500;
-      color: var(--muted);
       font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
     }
 
-    /* Location & Hours */
-    .location-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: stretch;
+    .map-embed {
+      width: 100%;
+      height: 240px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
     }
 
-    .info-list {
-      list-style: none;
+    /* Slide-over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 20, 15, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 150;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin: 18px 0 22px;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
     }
 
-    .info-list li {
-      padding-bottom: 14px;
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .info-list strong {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--rose-gold-dark);
-      margin-bottom: 3px;
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
     }
 
-    .info-list span {
-      font-size: 0.94rem;
-      color: var(--choco);
-    }
-
-    .map-frame {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      min-height: 360px;
-      box-shadow: var(--shadow-sm);
-      background: var(--bg-warm);
-    }
-
-    .map-frame iframe {
+    .order-note-box {
       width: 100%;
-      height: 100%;
-      min-height: 360px;
-      border: 0;
+      min-height: 92px;
+      font-size: 0.78rem;
+      font-family: monospace;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #fff;
     }
 
-    /* Footer */
     footer {
       background: var(--choco);
-      color: #F4E8E0;
-      padding: 36px 0;
-      font-size: 0.88rem;
+      color: #F4E8DF;
+      padding: 32px 0;
+      font-size: 0.84rem;
     }
 
-    .footer-inner {
+    .footer-flex {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 12, 9, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 200;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-content {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      max-width: 680px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .lightbox-content img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: cover;
-    }
-
-    .lightbox-bar {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .order-grid,
-      .location-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 1040px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
-
-      .highlights-grid {
+      .studio-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-
-      .gallery-grid,
-      .reviews-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .uploader-form {
-        grid-template-columns: 1fr 1fr;
-      }
     }
 
-    @media (max-width: 680px) {
-      .nav-links {
+    @media (max-width: 760px) {
+      .nav-menu,
+      .location-pill {
         display: none;
-        position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
-        background: var(--bg-cream);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        padding: 18px 20px;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
-
-      .nav-links.open {
-        display: flex;
+      .info-grid {
+        grid-template-columns: 1fr;
       }
+    }
 
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      .highlights-grid,
-      .gallery-grid,
-      .reviews-grid,
-      .form-row,
-      .uploader-form,
-      .hero-meta {
+    @media (max-width: 480px) {
+      .products-grid,
+      .studio-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -898,573 +685,528 @@
 <body>
 
   <!-- Top Strip -->
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <div class="top-badges">
-        <span>Women-Owned</span>
-        <span>•</span>
-        <span>Vegan &amp; Eggless Options</span>
-        <span>•</span>
-        <span>Delivery &amp; Takeout</span>
-      </div>
-      <div>Oberoi Splendor, Jogeshwari East, Mumbai • Mon–Sat 9 AM – 6 PM</div>
-    </div>
+  <div class="announcement-bar">
+    Women-Owned Cake Business • Freshly Crafted in Oberoi Splendor, Jogeshwari East, Mumbai • Delivery &amp; Takeout Available
   </div>
 
-  <!-- Navigation -->
+  <!-- Header -->
   <header>
-    <div class="container nav-inner">
+    <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-name">Tempting cakes by Pooja</span>
-        <span class="brand-tag">Custom Cakes • Jogeshwari East, Mumbai</span>
+        <span class="brand-title">Tempting cakes by Pooja</span>
+        <span class="brand-sub">Fresh Cakes • Mumbai</span>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#highlights">Highlights</a>
-        <a href="#gallery">Cakes &amp; Gallery</a>
-        <a href="#order">Order Custom Cake</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#location">Location</a>
+      <nav class="nav-menu">
+        <a href="#catalog" class="active">Cakes</a>
+        <a href="#add-photos">Upload Photos</a>
+        <a href="#store-info">Location &amp; Hours</a>
       </nav>
 
-      <div style="display:flex; align-items:center; gap:10px;">
-        <a href="#order" class="btn btn-primary btn-sm">Order Now</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <div class="header-actions">
+        <span class="location-pill">📍 Jogeshwari East, Mumbai</span>
+        <button type="button" class="cart-trigger" id="openCartBtn">
+          <span>Order Box</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow-row">
-          <span class="pill accent">Women-Owned Cake Studio</span>
-          <span class="pill">Regular • Eggless • Vegan</span>
-          <span class="pill">NFC Mobile &amp; UPI</span>
-        </div>
-
-        <h1>Handcrafted cakes made <em>fresh to order</em> in Mumbai.</h1>
-        <p>
-          Welcome to <strong>Tempting cakes by Pooja</strong> at Oberoi Splendor, Jogeshwari East.
-          From bespoke celebration cakes and chocolate indulgences to guilt-free vegan creations,
-          every cake is crafted fresh for delivery or pickup.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#order" class="btn btn-primary">Customize &amp; Price Your Cake</a>
-          <a href="#gallery" class="btn btn-outline">Browse Cake Creations</a>
-        </div>
-
-        <div class="hero-meta">
-          <div class="meta-box">
-            <strong>Mon – Sat</strong>
-            <span>9:00 AM – 6:00 PM (Sun Closed)</span>
-          </div>
-          <div class="meta-box">
-            <strong>3 Dietary Styles</strong>
-            <span>Regular, 100% Eggless &amp; Vegan</span>
-          </div>
-          <div class="meta-box">
-            <strong>Service Modes</strong>
-            <span>Local Delivery &amp; Takeout</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-showcase">
-          <img id="heroFeaturedImg" src="" alt="Signature chocolate truffle cake by Tempting cakes by Pooja">
-        </div>
-        <div class="hero-card-caption">
-          <div>
-            <h3 id="heroFeaturedTitle">Velvet Truffle Celebration Cake</h3>
-            <p id="heroFeaturedSub">Rich dark cocoa sponge • Available Eggless &amp; Vegan</p>
-          </div>
-          <div class="price-tag" id="heroFeaturedPrice">From ₹1,150</div>
-        </div>
+  <!-- Collection Header -->
+  <section class="collection-hero" id="top">
+    <div class="container">
+      <div class="breadcrumb">Home / Collections / Cakes</div>
+      <h1>Our Cakes</h1>
+      <p>
+        Handcrafted celebration cakes, rich chocolate indulgences, mini bento boxes, and guilt-free
+        vegan cakes prepared fresh to order at Oberoi Splendor, Mumbai.
+      </p>
+      <div class="store-tags">
+        <span class="store-tag">Women-Owned</span>
+        <span class="store-tag">100% Eggless &amp; Regular</span>
+        <span class="store-tag">Vegan &amp; Guilt-Free Options</span>
+        <span class="store-tag">NFC Mobile &amp; UPI Payments</span>
       </div>
     </div>
   </section>
 
-  <!-- Business Highlights -->
-  <section id="highlights" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Why Customers Return</div>
-          <h2>Crafted With Care &amp; Convenience</h2>
-        </div>
-        <p>
-          Thoughtful cake-making tailored to birthdays, milestones, intimate gatherings, and
-          specific dietary preferences across Jogeshwari East and nearby Mumbai neighborhoods.
-        </p>
+  <!-- Sticky Filter & Sort Toolbar -->
+  <div class="toolbar">
+    <div class="container toolbar-inner">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill-btn active" data-filter="all">All Cakes</button>
+        <button class="pill-btn" data-filter="chocolate">Chocolate</button>
+        <button class="pill-btn" data-filter="vegan">Vegan &amp; Guilt-Free</button>
+        <button class="pill-btn" data-filter="custom">Designer &amp; Celebration</button>
+        <button class="pill-btn" data-filter="bento">Bento &amp; Mini</button>
       </div>
 
-      <div class="highlights-grid">
-        <div class="highlight-card">
-          <div class="highlight-icon">★</div>
-          <h3>Women-Owned</h3>
-          <p>Personally planned and crafted by Pooja with close attention to finish, balance, and celebration timing.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon">🌱</div>
-          <h3>Vegan &amp; Guilt-Free</h3>
-          <p>Thoughtfully prepared plant-based and lighter sweetness options so everyone at the table can celebrate.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon">🍰</div>
-          <h3>Delivery &amp; Takeout</h3>
-          <p>Convenient pickup at Oberoi Splendor, Jogeshwari East, or local delivery coordination for your event.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon">📱</div>
-          <h3>NFC &amp; Digital Pay</h3>
-          <p>Smooth checkout supporting NFC mobile payments, contactless tap-to-pay, and UPI transfers.</p>
-        </div>
+      <div class="toolbar-right">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search cakes..." />
+        <select id="sortSelect" class="sort-select" aria-label="Sort cakes">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Gallery & Photo Manager -->
-  <section id="gallery">
+  <!-- Product Catalog Grid -->
+  <main class="catalog-section" id="catalog">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Signature Creations &amp; Photos</div>
-          <h2>Explore Our Cake Showcase</h2>
-        </div>
-        <p>
-          Filter by cake style, click any photo to inspect details, or upload your own cake photos
-          directly into the gallery below.
-        </p>
+      <div class="results-meta">
+        <span id="productCountLabel">Showing 8 cakes</span>
+        <span>Open Mon–Sat: 9:00 AM – 6:00 PM (Sun Closed)</span>
       </div>
 
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all">All Creations</button>
-        <button class="filter-btn" data-filter="custom">Custom Designer</button>
-        <button class="filter-btn" data-filter="vegan">Vegan &amp; Guilt-Free</button>
-        <button class="filter-btn" data-filter="bento">Bento &amp; Mini</button>
-        <button class="filter-btn" data-filter="chocolate">Chocolate Specials</button>
-      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </main>
 
-      <div class="gallery-grid" id="galleryGrid"></div>
-
-      <!-- Add Your Photos Box -->
-      <div class="photo-uploader-box" id="addPhotosBox">
-        <h3>Add Your Cake Photos to the Gallery</h3>
+  <!-- Add Your Real Google Business Photos -->
+  <section class="photo-studio" id="add-photos">
+    <div class="container">
+      <div class="studio-card">
+        <h2>Add Your Cake Photos to This Catalog</h2>
         <p>
-          Upload photos from your device (including photos saved from your Google Business Profile)
-          or paste a direct image URL. Added photos appear immediately in the grid above and stay
-          saved in this browser.
+          Upload real photos saved from your Google Business Profile or phone gallery—they will
+          immediately appear in the cake cards above with weight, pricing, and "+ Add" order controls.
         </p>
 
-        <form class="uploader-form" id="photoUploadForm">
+        <form class="studio-grid" id="addCakeForm">
           <div class="field">
-            <label for="photoTitle">Cake Title *</label>
-            <input type="text" id="photoTitle" placeholder="e.g., Floral Pastel Anniversary Cake" required />
+            <label for="newTitle">Cake Name &amp; Weight *</label>
+            <input type="text" id="newTitle" placeholder="e.g., Belgian Truffle Cake [500g]" required />
           </div>
 
           <div class="field">
-            <label for="photoCategory">Category</label>
-            <select id="photoCategory">
-              <option value="custom">Custom Designer</option>
+            <label for="newCategory">Category</label>
+            <select id="newCategory">
+              <option value="chocolate">Chocolate</option>
               <option value="vegan">Vegan &amp; Guilt-Free</option>
+              <option value="custom">Designer &amp; Celebration</option>
               <option value="bento">Bento &amp; Mini</option>
-              <option value="chocolate">Chocolate Specials</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="photoPrice">Starting Price (₹)</label>
-            <input type="number" id="photoPrice" min="350" step="50" value="1100" />
+            <label for="newPrice">Price (₹) *</label>
+            <input type="number" id="newPrice" min="250" step="5" value="850" required />
           </div>
 
           <div class="field">
-            <label for="photoFile">Choose Image File</label>
-            <input type="file" id="photoFile" accept="image/*" />
+            <label for="newDiet">Dietary Badge</label>
+            <select id="newDiet">
+              <option value="Eggless">Eggless</option>
+              <option value="100% Vegan">100% Vegan</option>
+              <option value="Eggless & Regular">Eggless &amp; Regular</option>
+            </select>
           </div>
 
           <div class="field" style="grid-column: span 2;">
-            <label for="photoUrl">Or Paste Direct Image URL (optional if file selected)</label>
-            <input type="url" id="photoUrl" placeholder="https://example.com/your-cake-photo.jpg" />
+            <label for="newDesc">Description &amp; Allergen Info</label>
+            <input type="text" id="newDesc" placeholder="Layers, frosting notes, and allergens..." />
           </div>
 
-          <div class="field" style="grid-column: span 2;">
-            <label for="photoDesc">Short Description</label>
-            <input type="text" id="photoDesc" placeholder="Flavor notes, finish, or dietary option..." />
+          <div class="field">
+            <label for="newFile">Upload Photo File</label>
+            <input type="file" id="newFile" accept="image/*" />
           </div>
 
-          <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-            <button type="submit" class="btn btn-primary btn-sm">+ Add Photo to Gallery</button>
-            <button type="button" class="btn btn-outline btn-sm" id="resetPhotosBtn">Restore Default Showcase</button>
-            <span class="status-note" id="uploadStatus"></span>
+          <div class="field">
+            <label for="newUrl">Or Image URL</label>
+            <input type="url" id="newUrl" placeholder="https://..." />
+          </div>
+
+          <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:4px;">
+            <button type="submit" class="add-btn" style="background:var(--choco); color:#fff;">+ Publish Cake Card</button>
+            <button type="button" class="pill-btn" id="resetCatalogBtn">Reset Default Cakes</button>
+            <span id="publishStatus" style="font-size:0.82rem; font-weight:600; color:var(--veg-green);"></span>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Custom Cake Order & Estimator -->
-  <section id="order" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Custom Cake Estimator</div>
-          <h2>Plan Your Cake Order</h2>
+  <!-- Location, Hours & Customer Highlights -->
+  <section class="info-section" id="store-info">
+    <div class="container info-grid">
+      <div class="info-box">
+        <h3>Visit or Order from Oberoi Splendor</h3>
+        <div class="info-row">
+          <strong>Address</strong>
+          A-2001, Jogeshwari - Vikhroli Link Rd, Oberoi Splendor, Jogeshwari East, Mumbai, Maharashtra 400060
         </div>
-        <p>
-          Select your cake style, dietary preference, weight, and pickup or delivery option to generate
-          an estimated price and a ready-to-send order summary.
-        </p>
+        <div class="info-row">
+          <strong>Hours</strong>
+          Monday – Saturday: 9:00 AM – 6:00 PM • Sunday: Closed
+        </div>
+        <div class="info-row">
+          <strong>Services &amp; Payments</strong>
+          Delivery &amp; Takeout • NFC Mobile Payments &amp; UPI
+        </div>
+        <iframe
+          class="map-embed"
+          title="Tempting cakes by Pooja Map"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=72.8553%2C19.1357%2C72.8713%2C19.1457&layer=mapnik&marker=19.1407606%2C72.8633083"
+          loading="lazy"
+        ></iframe>
       </div>
 
-      <div class="order-grid">
-        <form class="panel" id="orderForm">
-          <h3>Cake Configuration</h3>
-          <p class="panel-sub">All cakes are prepared fresh between Monday and Saturday, 9:00 AM – 6:00 PM.</p>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="orderCakeSelect">Select Cake / Style</label>
-              <select id="orderCakeSelect"></select>
-            </div>
-
-            <div class="field">
-              <label for="orderDiet">Dietary Preference</label>
-              <select id="orderDiet">
-                <option value="Eggless" data-mult="1.05">100% Eggless (+5%)</option>
-                <option value="Regular" data-mult="1.0">Regular (+0%)</option>
-                <option value="Vegan / Guilt-Free" data-mult="1.15">Vegan / Guilt-Free (+15%)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="orderWeight">Weight / Size</label>
-              <select id="orderWeight">
-                <option value="0.5 kg (Mini / Bento)" data-mult="1.0">0.5 kg / Bento (1.0x)</option>
-                <option value="1 kg (6–8 Servings)" data-mult="1.85" selected>1 kg — 6–8 Servings (1.85x)</option>
-                <option value="1.5 kg (10–12 Servings)" data-mult="2.65">1.5 kg — 10–12 Servings (2.65x)</option>
-                <option value="2 kg+ (Celebration)" data-mult="3.45">2 kg+ — Celebration (3.45x)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="orderFulfillment">Fulfillment Option</label>
-              <select id="orderFulfillment">
-                <option value="Takeout — Oberoi Splendor, Jogeshwari East" data-fee="0">Takeout — Oberoi Splendor (₹0)</option>
-                <option value="Local Delivery — Jogeshwari East / Nearby" data-fee="120">Local Delivery — Nearby Mumbai (+₹120)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="customerName">Your Name</label>
-              <input type="text" id="customerName" placeholder="Enter your name" />
-            </div>
-
-            <div class="field">
-              <label for="eventDate">Event Date (Mon–Sat)</label>
-              <input type="date" id="eventDate" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <div class="field">
-              <label for="cakeMessage">Message on Cake / Design Notes</label>
-              <textarea id="cakeMessage" rows="2" placeholder="e.g., Happy Birthday Riya! Soft pastel shades, less sugar..."></textarea>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary">Update Order Summary</button>
-          <div class="status-note" id="orderStatus"></div>
-        </form>
-
-        <div class="panel">
-          <h3>Estimated Quote &amp; Inquiry Note</h3>
-          <p class="panel-sub">Final pricing is confirmed once custom toppers or special ingredients are reviewed.</p>
-
-          <div class="summary-box">
-            <div class="summary-line">
-              <span>Selected Creation</span>
-              <strong id="sumCakeName">—</strong>
-            </div>
-            <div class="summary-line">
-              <span>Dietary &amp; Weight</span>
-              <span id="sumSpecs">—</span>
-            </div>
-            <div class="summary-line">
-              <span>Fulfillment</span>
-              <span id="sumFulfillment">—</span>
-            </div>
-            <div class="summary-total">
-              <span>Estimated Total</span>
-              <span id="sumTotal">₹0</span>
-            </div>
-          </div>
-
-          <label for="orderSummaryText" style="font-size:0.8rem; font-weight:600; color:var(--choco-soft);">
-            Copyable Order Summary
-          </label>
-          <textarea id="orderSummaryText" class="order-preview" readonly></textarea>
-
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
-            <button type="button" class="btn btn-primary btn-sm" id="copySummaryBtn">Copy Order Summary</button>
-            <a
-              class="btn btn-outline btn-sm"
-              href="https://www.google.com/maps/place/Tempting+cakes+by+Pooja/@19.1407656,72.8607334,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b77a24ef2751:0xf3595e264e8f290!8m2!3d19.1407606!4d72.8633083!16s%2Fg%2F11hz0jn9rn?hl=en&entry=ttu"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Google Listing
-            </a>
-          </div>
+      <div class="info-box">
+        <h3>Why Customers Love Tempting cakes by Pooja</h3>
+        <div class="info-row">
+          <strong>Fresh Custom Creations</strong>
+          "Cakes are freshly prepared to match custom themes and celebrations without being overly sweet."
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Reviews -->
-  <section id="reviews">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Customer Love</div>
-          <h2>What Guests Say</h2>
+        <div class="info-row">
+          <strong>Guilt-Free Vegan Range</strong>
+          "Thoughtfully crafted vegan cakes with rich flavor and clean ingredients."
         </div>
-        <p>
-          Highlights reflecting recurring feedback around fresh custom cakes, creative designs, and
-          guilt-free vegan options.
-        </p>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "The cake looked just like the design reference and tasted super fresh—not overly sweet.
-            Easy pickup near Oberoi Splendor and great communication."
-          </p>
-          <div class="reviewer">Ananya K. <span>Custom Celebration Cake • Jogeshwari East</span></div>
+        <div class="info-row">
+          <strong>Women-Owned Local Studio</strong>
+          "Personal attention to flavor balance, finishing details, and timely pickup or delivery across Jogeshwari East."
         </div>
-
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "Finding a genuinely delicious vegan cake that still feels festive is rare. Everyone at our
-            family get-together loved every slice."
-          </p>
-          <div class="reviewer">Rohan M. <span>Vegan Cake Order • Mumbai</span></div>
-        </div>
-
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>
-            "Thoughtful detailing, neat finish, and hassle-free UPI/mobile payment. Definitely our
-            go-to spot for birthdays and special occasions."
-          </p>
-          <div class="reviewer">Meera S. <span>Designer &amp; Bento Cakes • Mumbai</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Location & Hours -->
-  <section id="location" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Visit or Coordinate</div>
-          <h2>Location &amp; Hours</h2>
-        </div>
-        <p>
-          Located in Jogeshwari East, Mumbai, with convenient access along the Jogeshwari–Vikhroli
-          Link Road (JVLR).
-        </p>
-      </div>
-
-      <div class="location-grid">
-        <div class="panel">
-          <h3>Tempting cakes by Pooja</h3>
-          <p class="panel-sub">Women-Owned Cake Business • Custom, Eggless &amp; Vegan</p>
-
-          <ul class="info-list">
-            <li>
-              <strong>Address</strong>
-              <span>A-2001, Jogeshwari - Vikhroli Link Rd, Oberoi Splendor, Jogeshwari East, Mumbai, Maharashtra 400060</span>
-            </li>
-            <li>
-              <strong>Opening Hours</strong>
-              <span>Monday – Saturday: 9:00 AM – 6:00 PM<br>Sunday: Closed</span>
-            </li>
-            <li>
-              <strong>Service &amp; Payments</strong>
-              <span>Delivery &amp; Takeout • NFC Mobile Payments &amp; UPI</span>
-            </li>
-          </ul>
-
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a
-              class="btn btn-primary btn-sm"
-              href="https://www.google.com/maps/dir/?api=1&destination=19.1407606,72.8633083"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get Directions on Maps
-            </a>
-            <a href="#order" class="btn btn-outline btn-sm">Start Cake Inquiry</a>
-          </div>
-        </div>
-
-        <div class="map-frame">
-          <iframe
-            title="Map of Tempting cakes by Pooja at Oberoi Splendor, Jogeshwari East, Mumbai"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=72.8553%2C19.1357%2C72.8713%2C19.1457&layer=mapnik&marker=19.1407606%2C72.8633083"
-            loading="lazy"
-          ></iframe>
-        </div>
+        <a
+          href="https://www.google.com/maps/place/Tempting+cakes+by+Pooja/@19.1407656,72.8607334,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b77a24ef2751:0xf3595e264e8f290!8m2!3d19.1407606!4d72.8633083!16s%2Fg%2F11hz0jn9rn?hl=en&entry=ttu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="add-btn"
+          style="display:inline-block; margin-top:8px;"
+        >
+          View on Google Maps ↗
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
+    <div class="container footer-flex">
       <div>
-        <strong class="brand-font" style="font-size:1.35rem; color:#fff;">Tempting cakes by Pooja</strong>
-        <div style="font-size:0.82rem; color:#D8C2B6;">A-2001, Oberoi Splendor, JVLR, Jogeshwari East, Mumbai 400060</div>
+        <strong class="serif" style="font-size:1.25rem; color:#fff;">Tempting cakes by Pooja</strong>
+        <div>A-2001, Oberoi Splendor, JVLR, Jogeshwari East, Mumbai 400060</div>
       </div>
-      <div style="font-size:0.82rem; color:#D8C2B6;">
-        Mon–Sat: 9:00 AM – 6:00 PM • Women-Owned • Vegan &amp; Eggless Friendly
-      </div>
+      <div>Mon–Sat: 9:00 AM – 6:00 PM • Women-Owned • Vegan &amp; Eggless Friendly</div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Cake Image Preview">
-    <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="Enlarged cake view" />
-      <div class="lightbox-bar">
-        <div>
-          <strong id="lightboxTitle" style="font-size:1.05rem;"></strong>
-          <div id="lightboxSub" style="font-size:0.82rem; color:var(--muted);"></div>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" id="closeLightboxBtn">Close</button>
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" aria-label="Your Cake Order">
+      <div class="drawer-head">
+        <strong class="serif" style="font-size:1.3rem;">Your Cake Order</strong>
+        <button type="button" class="pill-btn" id="closeCartBtn">Close ✕</button>
       </div>
-    </div>
+
+      <div class="drawer-body" id="cartItemsContainer"></div>
+
+      <div class="drawer-foot">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="fulfillmentMode">Fulfillment Mode</label>
+          <select id="fulfillmentMode">
+            <option value="Takeout — Oberoi Splendor, Jogeshwari East">Takeout — Oberoi Splendor (Free)</option>
+            <option value="Local Delivery — Jogeshwari East / Nearby Mumbai">Local Delivery — Nearby Mumbai</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem;">
+          <span>Estimated Subtotal</span>
+          <span id="cartTotalAmount">₹0</span>
+        </div>
+
+        <textarea id="cartOrderNote" class="order-note-box" readonly></textarea>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button type="button" class="add-btn" id="copyCartBtn" style="flex:1; background:var(--choco); color:#fff;">
+            Copy Order Summary
+          </button>
+        </div>
+        <div id="copyStatus" style="font-size:0.78rem; color:var(--veg-green); font-weight:600; margin-top:6px;"></div>
+      </div>
+    </aside>
   </div>
 
   <script>
-    function makeCakeSvg(bg1, bg2, frosting, drizzle, label) {
+    function cakeIllustration(bg, baseColor, dripColor, topperColor, label) {
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bg1}"/>
-              <stop offset="100%" stop-color="${bg2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="600" fill="url(#bg)"/>
-          <ellipse cx="400" cy="475" rx="230" ry="34" fill="#2E1914" opacity="0.14"/>
-          <rect x="210" y="452" width="380" height="22" rx="11" fill="#FFFFFF" opacity="0.9"/>
-          <rect x="235" y="275" width="330" height="182" rx="28" fill="${frosting}"/>
-          <path d="M235 305 Q275 345 310 305 T385 305 T460 305 T535 305 L565 305 L565 275 L235 275 Z" fill="${drizzle}"/>
-          <circle cx="315" cy="252" r="24" fill="${drizzle}" opacity="0.9"/>
-          <circle cx="400" cy="242" r="28" fill="#FFFFFF" opacity="0.92"/>
-          <circle cx="485" cy="254" r="22" fill="${drizzle}" opacity="0.9"/>
-          <text x="400" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#2E1914" opacity="0.78">${label}</text>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+          <rect width="600" height="600" fill="${bg}"/>
+          <ellipse cx="300" cy="475" rx="185" ry="26" fill="#3B231C" opacity="0.12"/>
+          <rect x="145" y="454" width="310" height="18" rx="9" fill="#FFFFFF"/>
+          <rect x="170" y="275" width="260" height="182" rx="22" fill="${baseColor}"/>
+          <path d="M170 302 Q205 340 235 302 T300 302 T365 302 T430 302 L430 275 L170 275 Z" fill="${dripColor}"/>
+          <circle cx="240" cy="252" r="20" fill="${topperColor}"/>
+          <circle cx="300" cy="242" r="24" fill="#FFFDF9"/>
+          <circle cx="360" cy="254" r="19" fill="${topperColor}"/>
+          <text x="300" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#3B231C" opacity="0.72">${label}</text>
         </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
     }
 
-    const DEFAULT_CAKES = [
+    const INITIAL_PRODUCTS = [
       {
-        id: "cake-1",
-        title: "Velvet Truffle Celebration Cake",
+        id: "p1",
+        title: "Rich Dark Chocolate Truffle Cake [500g]",
+        category: "chocolate",
+        diet: "Eggless & Regular",
+        price: 795,
+        desc: "Classic moist dark chocolate sponge layered with smooth chocolate ganache and rich cocoa glaze.",
+        allergens: "Allergens: Wheat, Dairy, Soy (Eggless option available)",
+        img: cakeIllustration("#F7ECE3", "#4E271E", "#29120D", "#C88A55", "Dark Chocolate Truffle")
+      },
+      {
+        id: "p2",
+        title: "Guilt-Free Vegan Berry & Cacao Cake [500g]",
+        category: "vegan",
+        diet: "100% Vegan",
+        price: 925,
+        desc: "Plant-based cocoa sponge layered with vibrant mixed berry compote and velvety dairy-free mousse.",
+        allergens: "Allergens: Gluten, Soy • 100% Dairy-Free & Egg-Free",
+        img: cakeIllustration("#FAEBEE", "#5E322C", "#B84760", "#E28598", "Vegan Berry & Cacao")
+      },
+      {
+        id: "p3",
+        title: "Floral Pastel Celebration Cake [1 Kg]",
+        category: "custom",
+        diet: "Eggless & Regular",
+        price: 1450,
+        desc: "Hand-piped pastel buttercream finish customized for birthdays, anniversaries, and intimate milestones.",
+        allergens: "Allergens: Wheat, Dairy, Soy (Custom flavors available)",
+        img: cakeIllustration("#FDF1E8", "#F6D5C6", "#FFFFFF", "#B96957", "Pastel Celebration")
+      },
+      {
+        id: "p4",
+        title: "Heart-Shaped Bento Celebration Cake [350g]",
+        category: "bento",
+        diet: "Eggless",
+        price: 495,
+        desc: "Compact, gift-ready mini bento cake with personalized message piping for cozy celebrations.",
+        allergens: "Allergens: Wheat, Dairy, Soy",
+        img: cakeIllustration("#F9EFE6", "#FFF8F3", "#D98A7C", "#B35547", "Mini Bento Cake")
+      },
+      {
+        id: "p5",
+        title: "Vegan Roasted Hazelnut Mocha Cake [500g]",
+        category: "vegan",
+        diet: "100% Vegan",
+        price: 975,
+        desc: "Espresso-kissed vegan sponge with roasted hazelnut crunch and silky plant-based chocolate frosting.",
+        allergens: "Allergens: Gluten, Tree Nuts, Soy • 100% Vegan",
+        img: cakeIllustration("#F4EAE0", "#6B4437", "#38211A", "#C49A6C", "Vegan Hazelnut Mocha")
+      },
+      {
+        id: "p6",
+        title: "Belgian Chocolate Hazelnut Crunch [550g]",
         category: "chocolate",
         diet: "Eggless & Regular",
         price: 1150,
-        desc: "Rich cocoa sponge layered with silky dark chocolate ganache for milestone celebrations.",
-        img: makeCakeSvg("#F6E4D9", "#E6C3B0", "#5A2D24", "#2E1510", "Chocolate Truffle")
+        desc: "Decadent chocolate sponge layered with hazelnut praline buttercream, ganache, and roasted nuts.",
+        allergens: "Allergens: Wheat, Dairy, Tree Nuts, Soy",
+        img: cakeIllustration("#F6E7DC", "#47231A", "#24100B", "#D4A373", "Hazelnut Crunch")
       },
       {
-        id: "cake-2",
-        title: "Guilt-Free Vegan Berry Bliss",
-        category: "vegan",
-        diet: "100% Vegan",
-        price: 1250,
-        desc: "Plant-based sponge with lightly sweetened berry compote and creamy dairy-free frosting.",
-        img: makeCakeSvg("#FBE8EC", "#F2C6D0", "#FFF7F9", "#B84A62", "Vegan Berry Bliss")
-      },
-      {
-        id: "cake-3",
-        title: "Pastel Rose Bespoke Tier",
+        id: "p7",
+        title: "Bespoke Theme Designer Cake [1.5 Kg]",
         category: "custom",
         diet: "Eggless & Regular",
-        price: 1400,
-        desc: "Custom-styled buttercream finish tailored to birthdays, anniversaries, and intimate parties.",
-        img: makeCakeSvg("#FDF0E6", "#F4D5C2", "#F7DDD4", "#B76E5D", "Bespoke Celebration")
+        price: 2100,
+        desc: "Tailored multi-flavor celebration centerpiece designed around your event palette and custom message.",
+        allergens: "Allergens: Wheat, Dairy, Soy",
+        img: cakeIllustration("#F8EDE5", "#E8C3B2", "#B76E5D", "#F4DFD6", "Theme Designer Cake")
       },
       {
-        id: "cake-4",
-        title: "Pocket Bento Celebration Box",
+        id: "p8",
+        title: "Assorted Bento Tasting Duo [2 x 250g]",
         category: "bento",
-        diet: "Eggless Available",
-        price: 550,
-        desc: "Compact, photo-ready mini cake ideal for cozy surprises, gifting, and sweet cravings.",
-        img: makeCakeSvg("#F7EFE6", "#E8D5C0", "#FFFDF9", "#945243", "Bento Cake Box")
-      },
-      {
-        id: "cake-5",
-        title: "Vegan Hazelnut Mocha Crunch",
-        category: "vegan",
-        diet: "100% Vegan",
-        price: 1300,
-        desc: "Aromatic coffee and roasted nut notes crafted without dairy or eggs for balanced indulgence.",
-        img: makeCakeSvg("#F3E7DC", "#DEC4AC", "#6E473B", "#3B231C", "Vegan Hazelnut Mocha")
-      },
-      {
-        id: "cake-6",
-        title: "Classic Belgian Style Fudge",
-        category: "chocolate",
-        diet: "Eggless & Regular",
-        price: 1200,
-        desc: "Deep chocolate layers finished with a glossy fudge glaze—a timeless crowd favorite.",
-        img: makeCakeSvg("#F5E2D5", "#E2B99E", "#4A251D", "#26110C", "Classic Fudge")
+        diet: "Eggless",
+        price: 750,
+        desc: "Pair of two mini cakes—choose between Dutch Truffle, Red Velvet, or Fresh Berry Cream.",
+        allergens: "Allergens: Wheat, Dairy, Soy",
+        img: cakeIllustration("#F7EFE8", "#613329", "#F3D3C8", "#A95C4A", "Bento Tasting Duo")
       }
     ];
 
-    const STORAGE_KEY = "tempting_cakes_pooja_gallery_v1";
+    const STORAGE_KEY = "pooja_theobroma_style_catalog_v1";
+    let products = loadProducts();
+    let cart = {};
+    let currentFilter = "all";
 
-    function loadCakes() {
+    function loadProducts() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...DEFAULT_CAKES];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CAKES];
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return [...INITIAL_PRODUCTS];
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...INITIAL_PRODUCTS];
       } catch {
-        return [...DEFAULT_CAKES];
+        return [...INITIAL_PRODUCTS];
       }
     }
 
-    function saveCakes(list) {
+    function saveProducts(list) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        console.warn("Storage quota reached:", e);
+      } catch (err) {
+        console.warn("LocalStorage full:", err);
       }
     }
 
-    let cakes = loadCakes();
-    let activeFilter = "all";
+    function esc(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    const galleryGrid = document.getElementById("galleryGrid");
-    const filterBar = document.getElementById("filterBar");
-    const orderCakeSelect = document.getElementById("orderCakeSelect");
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
 
-    function syncHeroAndDropdown() {
-      const featured = cakes[0] || DEFAULT_CAKES[0];
-      document.getElementById("heroFeaturedImg").src = featured
+      let list = products.filter((p) => {
+        const matchCat = currentFilter === "all" || p.category === currentFilter;
+        const matchQuery =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.diet.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      document.getElementById("productCountLabel").textContent = `Showing ${list.length} cake${list.length === 1 ? "" : "s"}`;
+
+      const grid = document.getElementById("productsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-body);">No cakes match your current filter. Try another category.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p) => {
+          const isVegan = p.diet.toLowerCase().includes("vegan");
+          const qty = cart[p.id] || 0;
+          return `
+            <article class="product-card">
+              <div class="product-thumb">
+                <span class="diet-mark ${isVegan ? "vegan" : ""}">
+                  <span class="veg-square"></span> ${esc(p.diet)}
+                </span>
+                <img src="${p.img}" alt="${esc(p.title)}" loading="lazy" />
+              </div>
+              <div class="product-info">
+                <div>
+                  <h2 class="product-title">${esc(p.title)}</h2>
+                  <p class="product-desc" id="desc-${p.id}">${esc(p.desc)}</p>
+                  <button type="button" class="read-more-btn" data-toggle-desc="${p.id}">Read more</button>
+                  <div class="allergen-note">${esc(p.allergens)}</div>
+                </div>
+                <div class="product-footer">
+                  <span class="product-price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                  ${
+                    qty === 0
+                      ? `<button type="button" class="add-btn" data-add="${p.id}">+ Add</button>`
+                      : `<div class="qty-stepper">
+                          <button type="button" data-dec="${p.id}" aria-label="Decrease">−</button>
+                          <span>${qty}</span>
+                          <button type="button" data-inc="${p.id}" aria-label="Increase">+</button>
+                        </div>`
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function updateCartUI() {
+      const ids = Object.keys(cart).filter((id) => cart[id] > 0);
+      const totalItems = ids.reduce((sum, id) => sum + cart[id], 0);
+      document.getElementById("cartCountBadge").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      const mode = document.getElementById("fulfillmentMode").value;
+
+      if (!ids.length) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Your order box is empty. Click "+ Add" on any cake to begin.</p>`;
+        document.getElementById("cartTotalAmount").textContent = "₹0";
+        document.getElementById("cartOrderNote").value = "No cakes selected yet.";
+        return;
+      }
+
+      let total = 0;
+      const summaryLines = [
+        "Order Inquiry — Tempting cakes by Pooja",
+        "Location: A-2001, Oberoi Splendor, Jogeshwari East, Mumbai",
+        `Fulfillment: ${mode}`,
+        "Items:"
+      ];
+
+      container.innerHTML = ids
+        .map((id) => {
+          const item = products.find((p) => p.id === id);
+          if (!item) return "";
+          const qty = cart[id];
+          const lineTotal = item.price * qty;
+          total += lineTotal;
+          summaryLines.push(`- ${item.title} (${item.diet}) x ${qty} = ₹${lineTotal.toLocaleString("en-IN")}`);
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">${esc(item.title)}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${esc(item.diet)} • ₹${item.price} each</div>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" data-dec="${item.id}">−</button>
+                <span>${qty}</span>
+                <button type="button" data-inc="${item.id}">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      summaryLines.push(`Estimated Total: ₹${total.toLocaleString("en-IN")}`);
+      document.getElementById("cartTotalAmount").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("cartOrderNote").value = summaryLines.join("\n");
+    }
+
+    document.getElementById("productsGrid").addEventListener("click", (e) => {
+      const readBtn = e.target.closest("[data-toggle-desc]");
+      if (readBtn) {
+        const descEl = document.getElementById("desc-" + readBtn.dataset.toggleDesc);
+        const expanded = descEl.classList.toggle("expanded");
+        readBtn.textContent = expanded ? "Read less" : "Read more";
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) {
+        const id = addBtn.dataset.add;
+        cart[id] = (cart[id] || 0) + 1;
+        renderCatalog();
+        updateCartUI();
+        return;
+      }
+
+      const incBtn = e.target.closest("[data-inc]");
+      if (incBtn) {
+        const id = incBtn.dataset.inc;
+        cart[id] = (cart[id] || 0) + 1;
+        renderCatalog();
+        updateCartUI();
+        return;
+      }
+
+      const decBtn = e.target.closest("[data-dec]");
+      if (decBtn) {
+        const id = decBtn.dataset.dec;
+        cart[id] = Math.max(0, (cart[id] || 0) - 1);
+        if (cart[id] === 0) delete cart[id];
+        renderCatalog();
+        update
