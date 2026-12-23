@@ -32,7 +32,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
     }
 
     body {
@@ -663,6 +663,36 @@
       border: 1px solid var(--border);
     }
 
+    .order-notice {
+      position: fixed;
+      z-index: 300;
+      right: 12px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 16px;
+      background: #263a32;
+      box-shadow: 0 12px 28px rgba(20, 35, 29, .24);
+      color: #fff;
+      font-size: .84rem;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+      user-select: text;
+      visibility: hidden;
+      white-space: pre-wrap;
+    }
+
+    .order-notice.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
     footer {
       background: var(--mint-header);
       color: var(--ink);
@@ -768,6 +798,41 @@
 
     .search-wrap {
       max-width: 420px;
+    }
+
+    .instagram-follow-link {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid rgba(173, 77, 112, .2);
+      border-radius: var(--radius-pill);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(173, 77, 112, .08);
+      color: var(--pink-logo);
+      font-size: .78rem;
+      font-weight: 800;
+      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .instagram-follow-link:hover {
+      background: var(--pink-logo);
+      box-shadow: 0 8px 18px rgba(173, 77, 112, .2);
+      color: #fff;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .instagram-follow-link svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+
+    .instagram-follow-short {
+      display: none;
     }
 
     .search-box {
@@ -905,6 +970,10 @@
     .site-header.is-scrolled .sub-nav-links a[aria-current="location"] {
       background: #263a32;
       color: #fff;
+    }
+
+    [data-page][hidden] {
+      display: none !important;
     }
 
     .hero {
@@ -1498,10 +1567,12 @@
 
     .story-photo {
       position: relative;
-      min-height: 390px;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       border-radius: 23px;
       background: #e9eee4;
+      box-shadow: 0 12px 30px rgba(38, 58, 50, .12);
+      animation: story-photo-frame 6s ease-in-out infinite;
     }
 
     .story-photo::before,
@@ -1539,7 +1610,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      animation: story-photo-drift 9s ease-in-out infinite;
+      animation: story-photo-breathe 8s ease-in-out infinite;
     }
 
     .story-photo-badge {
@@ -1973,7 +2044,8 @@
       }
 
       .story-photo {
-        min-height: 290px;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
       }
 
       .story-copy {
@@ -2059,8 +2131,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
-
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .form-grid-4 > * {
@@ -2140,6 +2210,48 @@
         padding: 8px 11px;
         font-size: .7rem;
       }
+
+      .logo-badge img {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+      }
+
+      .instagram-follow-link {
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: .7rem;
+      }
+
+      .instagram-follow-link svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .instagram-follow-full {
+        display: none;
+      }
+
+      .instagram-follow-short {
+        display: inline;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .container {
+        padding-inline: 14px;
+      }
+
+      .items-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brand-name {
+        font-size: 1rem;
+      }
     }
 
     @keyframes cake-float {
@@ -2152,9 +2264,14 @@
       50% { transform: rotate(-1deg) translateY(-5px); }
     }
 
-    @keyframes story-photo-drift {
-      0%, 100% { transform: scale(1.035) translateY(0); }
-      50% { transform: scale(1.08) translateY(-5px); }
+    @keyframes story-photo-frame {
+      0%, 100% { box-shadow: 0 12px 30px rgba(38, 58, 50, .12); }
+      50% { box-shadow: 0 18px 38px rgba(173, 77, 112, .2); }
+    }
+
+    @keyframes story-photo-breathe {
+      0%, 100% { filter: saturate(1); }
+      50% { filter: saturate(1.06) brightness(1.02); }
     }
 
     @keyframes cake-card-border-flow {
@@ -2196,6 +2313,21 @@
       50% { box-shadow: 0 12px 26px rgba(173, 77, 112, .23), 0 0 0 5px rgba(173, 77, 112, .07); }
     }
 
+    @keyframes page-section-arrival {
+      from {
+        opacity: .72;
+        transform: translateY(24px) scale(.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .page-transition-section.is-transitioning {
+      animation: page-section-arrival .68s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
     .hero-art img {
       animation: cake-float 6s ease-in-out infinite;
     }
@@ -2209,6 +2341,7 @@
     .btn-add-item:focus-visible,
     .hero-cta:focus-visible,
     .sub-nav-links a:focus-visible,
+    .instagram-follow-link:focus-visible,
     .hero-secondary:focus-visible,
     .feedback-carousel-button:focus-visible,
     .feedback-carousel-dot:focus-visible,
@@ -2297,7 +2430,7 @@
   <header class="site-header" id="top">
     <div class="container">
       <div class="top-header-row">
-        <a href="#top" class="logo-badge">
+        <a href="#home" class="logo-badge">
           <img src="images/logo.png" alt="" aria-hidden="true" width="58" height="58" />
           <span class="brand-lockup">
             <span class="brand-name">Tempting Cakes</span>
@@ -2314,7 +2447,21 @@
             placeholder="Search cakes, flavours or occasions"
           />
         </div>
-
+        <a
+          class="instagram-follow-link"
+          href="https://www.instagram.com/tempting.cakes/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Tempting Cakes by Pooja on Instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5.1" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="17.7" cy="6.5" r="1.1" fill="currentColor" />
+          </svg>
+          <span class="instagram-follow-full">Follow us on Instagram</span>
+          <span class="instagram-follow-short">Follow us</span>
+        </a>
       </div>
     </div>
 
@@ -2325,12 +2472,11 @@
         <a href="#gallery">Gallery</a>
         <a href="#about-section">Our Story</a>
         <a href="#feedback">Feedback</a>
-        <a href="https://www.instagram.com/tempting.cakes/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       </div>
     </div>
   </header>
 
-  <section class="hero" id="home">
+  <section class="hero page-transition-section" id="home" data-page="home">
     <div class="container">
       <div class="hero-inner">
         <div class="hero-copy reveal-on-scroll">
@@ -2361,18 +2507,18 @@
     </div>
   </section>
 
-  <div class="promise-strip reveal-on-scroll" aria-label="Store highlights">
+  <div class="promise-strip reveal-on-scroll" aria-label="Store highlights" data-page="home">
     <span>Freshly made</span>
     <span>Eggless &amp; vegan options</span>
     <span>Made for your celebrations</span>
   </div>
 
-  <section class="section-block" id="our-products">
+  <section class="section-block page-transition-section" id="our-products" data-page="explore" hidden>
     <div class="container">
       <div class="section-intro reveal-on-scroll">
         <span class="section-eyebrow">Find your new favourite</span>
         <h2 class="section-title-center">Explore our categories</h2>
-        <p class="section-subtitle">Choose a style to filter the cake gallery below.</p>
+        <p class="section-subtitle">All creations appear in one scrolling gallery below. Choose a category to filter, or leave “All creations” selected.</p>
       </div>
 
       <div class="categories-grid reveal-on-scroll" id="categoriesGrid">
@@ -2409,7 +2555,7 @@
     </div>
   </section>
 
-  <section class="items-section" id="gallery">
+  <section class="items-section page-transition-section" id="gallery" data-page="gallery" hidden>
     <div class="container">
       <div class="section-intro reveal-on-scroll">
         <span class="section-eyebrow">Made for your special moments</span>
@@ -2430,7 +2576,7 @@
     </div>
   </section>
 
-  <section class="section-block about-section" id="about-section">
+  <section class="section-block about-section page-transition-section" id="about-section" data-page="story" hidden>
     <div class="container">
       <div class="section-intro about-story-intro reveal-on-scroll">
         <span class="section-eyebrow">A little sweetness, a lot of heart</span>
@@ -2440,7 +2586,7 @@
 
       <div class="story-feature reveal-on-scroll">
         <div class="story-photo">
-          <img src="images/main.jpg" alt="A handcrafted celebration cake from Tempting Cakes by Pooja" loading="lazy" decoding="async" />
+          <img src="images/story.png" alt="A baker decorating a pink celebration cake in a kitchen." loading="lazy" decoding="async" />
           <span class="story-photo-badge">Baked with care in Mumbai ✦</span>
         </div>
         <div class="story-copy">
@@ -2516,7 +2662,7 @@
     </div>
   </section>
 
-  <section class="section-block feedback-section" id="feedback">
+  <section class="section-block feedback-section page-transition-section" id="feedback" data-page="feedback" hidden>
     <div class="container">
       <div class="section-intro reveal-on-scroll">
         <span class="section-eyebrow">Customer feedback on Google Maps</span>
@@ -2595,7 +2741,7 @@
     </div>
   </section>
 
-  <footer>
+  <footer data-page="story" hidden>
     <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
       <strong>Tempting cakes by Pooja • Oberoi Splendor, Jogeshwari East, Mumbai</strong>
       <span>Mon–Sat: 9:00 AM – 6:00 PM • Women-Owned • Vegan &amp; Eggless Friendly</span>
@@ -2606,6 +2752,7 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-card" id="modalCard"></div>
   </div>
+  <div class="order-notice" id="orderNotice" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     document.getElementById("heroCakeArt").src = "images/main.jpg";
@@ -2788,7 +2935,7 @@
                   <p class="item-description">${esc(item.description)}</p>
                 </div>
                 <div class="item-bottom">
-                  <a class="btn-add-item" href="https://ig.me/m/tempting.cakes" target="_blank" rel="noopener noreferrer">DM to order ↗</a>
+                  <a class="btn-add-item" href="https://ig.me/m/tempting.cakes" data-order-item="${item.id}" aria-label="DM to order ${esc(item.title)}" target="_blank" rel="noopener noreferrer">DM to order ↗</a>
                 </div>
               </div>
             </article>
@@ -2798,6 +2945,76 @@
       setupScrollAnimations(grid);
     }
 
+    function showAllCreations() {
+      activeCat = "all";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".category-tile").forEach((tile) => {
+        tile.classList.toggle("active", tile.dataset.cat === "all");
+      });
+      renderGrid();
+    }
+
+    const pageNameByTargetId = {
+      top: "home",
+      home: "home",
+      "our-products": "explore",
+      gallery: "gallery",
+      "about-section": "story",
+      feedback: "feedback"
+    };
+    const pageTargetByName = {
+      home: document.getElementById("home"),
+      explore: document.getElementById("our-products"),
+      gallery: document.getElementById("gallery"),
+      story: document.getElementById("about-section"),
+      feedback: document.getElementById("feedback")
+    };
+    const pageViews = Array.from(document.querySelectorAll("[data-page]"));
+    const headerNavLinks = Array.from(document.querySelectorAll('.sub-nav-links a[href^="#"]'));
+    let activePage = "home";
+
+    function setActivePage(pageName, options = {}) {
+      const { targetId, updateHistory = true, scrollToTop = true, animate = true, force = false } = options;
+      const target = pageTargetByName[pageName];
+      if (!target || (!force && activePage === pageName)) return;
+
+      if (scrollToTop) window.scrollTo(0, 0);
+      if (pageName === "explore") showAllCreations();
+      pageViews.forEach((view) => {
+        view.hidden = view.dataset.page !== pageName;
+      });
+      activePage = pageName;
+
+      headerNavLinks.forEach((link) => {
+        const linkTargetId = link.getAttribute("href").slice(1);
+        if (pageNameByTargetId[linkTargetId] === pageName) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+
+      const currentTargetId = targetId && pageNameByTargetId[targetId] === pageName ? targetId : target.id;
+      if (updateHistory && window.location.hash !== `#${currentTargetId}`) {
+        try {
+          window.history.pushState({ pageName }, "", `#${currentTargetId}`);
+        } catch (error) {
+          console.warn("Could not add this page change to browser history.", error);
+        }
+      }
+
+      if (animate && !prefersReducedMotion) animatePageSection(target);
+      updateHeaderOnScroll();
+    }
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const targetId = link.getAttribute("href").slice(1);
+      const pageName = pageNameByTargetId[targetId];
+      if (!pageName) return;
+
+      event.preventDefault();
+      setActivePage(pageName, { targetId, force: true });
+    });
+
     document.getElementById("categoriesGrid").addEventListener("click", (e) => {
       const tile = e.target.closest(".category-tile");
       if (!tile) return;
@@ -2805,21 +3022,59 @@
       tile.classList.add("active");
       activeCat = tile.dataset.cat;
       renderGrid();
-      document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      setActivePage("gallery", { targetId: "gallery", force: true });
     });
 
-    document.getElementById("showAllBtn").addEventListener("click", () => {
-      activeCat = "all";
-      document.getElementById("searchInput").value = "";
-      document.querySelectorAll(".category-tile").forEach((t) => {
-        t.classList.toggle("active", t.dataset.cat === "all");
-      });
+    document.getElementById("showAllBtn").addEventListener("click", showAllCreations);
+
+    document.getElementById("searchInput").addEventListener("input", () => {
       renderGrid();
+      if (document.getElementById("searchInput").value.trim() && activePage !== "gallery") {
+        setActivePage("gallery", { targetId: "gallery" });
+      }
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    let orderNoticeTimer = null;
+
+    function showOrderNotice(message, duration = 6500) {
+      const notice = document.getElementById("orderNotice");
+      notice.textContent = message;
+      notice.classList.add("is-visible");
+      window.clearTimeout(orderNoticeTimer);
+      orderNoticeTimer = window.setTimeout(() => {
+        notice.classList.remove("is-visible");
+      }, duration);
+    }
+
+    function copyCakeOrderMessage(item) {
+      const coverImage = item.images ? item.images[0] : { src: item.src };
+      const photoUrl = new URL(coverImage.src, document.baseURI);
+      const isPublicPhotoUrl = ["http:", "https:"].includes(photoUrl.protocol)
+        && !["localhost", "127.0.0.1"].includes(photoUrl.hostname);
+      const photoLine = isPublicPhotoUrl ? `\nCake photo: ${photoUrl.href}` : "";
+      const message = `Hi! I'm interested in the "${item.title}" cake. Please share its price and availability.${photoLine}\n\nMy order details:\n`;
+      const fallbackMessage = `Copy this into Instagram: ${message}`;
+
+      if (!navigator.clipboard || !window.isSecureContext) {
+        showOrderNotice(fallbackMessage, 10000);
+        return;
+      }
+
+      navigator.clipboard.writeText(message).then(() => {
+        showOrderNotice("Cake-specific order message copied. Paste it into the Instagram chat, then add your note.");
+      }).catch((error) => {
+        console.warn("Could not copy the cake order message to the clipboard.", error);
+        showOrderNotice(fallbackMessage, 10000);
+      });
+    }
 
     document.addEventListener("click", (e) => {
+      const orderLink = e.target.closest("[data-order-item]");
+      if (orderLink) {
+        const orderedItem = menuItems.find((item) => item.id === orderLink.dataset.orderItem);
+        if (orderedItem) copyCakeOrderMessage(orderedItem);
+      }
+
       const prevEl = e.target.closest("[data-preview-id]");
       if (prevEl) {
         const item = menuItems.find((entry) => entry.id === prevEl.dataset.previewId);
@@ -2839,7 +3094,7 @@
             <h3 style="font-size:1.2rem; margin-bottom:6px;">${esc(item.title)}</h3>
             <p style="font-size:0.84rem; color:var(--text-sub); line-height:1.6; margin-bottom:14px;">${esc(item.description)}</p>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <a class="cart-btn" href="https://ig.me/m/tempting.cakes" target="_blank" rel="noopener noreferrer">DM to order ↗</a>
+              <a class="cart-btn" href="https://ig.me/m/tempting.cakes" data-order-item="${item.id}" aria-label="DM to order ${esc(item.title)}" target="_blank" rel="noopener noreferrer">DM to order ↗</a>
               <button type="button" class="login-btn" id="modalCloseBtn">Close</button>
             </div>
           </div>
@@ -2952,14 +3207,21 @@
     showFeedback(0);
     startFeedbackRotation();
 
+    const pageTransitionTimers = new WeakMap();
+    function animatePageSection(target) {
+      if (prefersReducedMotion) return;
+      const previousTimer = pageTransitionTimers.get(target);
+      if (previousTimer) window.clearTimeout(previousTimer);
+      target.classList.remove("is-transitioning");
+      void target.offsetWidth;
+      target.classList.add("is-transitioning");
+      pageTransitionTimers.set(target, window.setTimeout(() => {
+        target.classList.remove("is-transitioning");
+        pageTransitionTimers.delete(target);
+      }, 760));
+    }
+
     const siteHeader = document.querySelector(".site-header");
-    const headerNavLinks = Array.from(document.querySelectorAll('.sub-nav-links a[href^="#"]'));
-    const headerNavSections = headerNavLinks
-      .map((link) => ({
-        link,
-        section: document.getElementById(link.getAttribute("href").slice(1))
-      }))
-      .filter((entry) => entry.section);
     let headerUpdateScheduled = false;
 
     function updateHeaderOnScroll() {
@@ -2969,16 +3231,6 @@
       window.requestAnimationFrame(() => {
         const scrollY = window.scrollY;
         siteHeader.classList.toggle("is-scrolled", scrollY > 35);
-
-        const activeLine = scrollY + siteHeader.offsetHeight + 55;
-        let activeLink = headerNavSections[0].link;
-        headerNavSections.forEach(({ link, section }) => {
-          if (section.getBoundingClientRect().top + scrollY <= activeLine) activeLink = link;
-        });
-        headerNavLinks.forEach((link) => {
-          if (link === activeLink) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
 
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const progress = maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0;
@@ -3015,6 +3267,22 @@
     }
 
     renderGrid();
+    const initialTargetId = window.location.hash.slice(1);
+    setActivePage(pageNameByTargetId[initialTargetId] || "home", {
+      targetId: initialTargetId,
+      updateHistory: false,
+      scrollToTop: false,
+      animate: false,
+      force: true
+    });
+    window.addEventListener("popstate", () => {
+      const targetId = window.location.hash.slice(1);
+      setActivePage(pageNameByTargetId[targetId] || "home", {
+        targetId,
+        updateHistory: false,
+        force: true
+      });
+    });
     setupScrollAnimations();
   </script>
 </body>
