@@ -1999,6 +1999,13 @@
         gap: 12px;
       }
 
+      .search-wrap {
+        height: 52px;
+        max-height: 52px;
+        overflow: hidden;
+        transition: height .25s ease, max-height .25s ease, opacity .2s ease;
+      }
+
       .logo-badge {
         font-size: 1.05rem;
       }
@@ -2018,15 +2025,54 @@
       }
 
       .sub-nav-row {
-        overflow-x: auto;
-        padding-bottom: 11px;
+        overflow: visible;
+        padding-bottom: 8px;
       }
 
       .sub-nav-links {
-        width: max-content;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 22px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 6px;
+      }
+
+      .sub-nav-links a {
+        padding: 6px;
+        font-size: .69rem;
+        white-space: nowrap;
+      }
+
+      .site-header.is-scrolled .sub-nav-links {
+        gap: 2px;
+      }
+
+      .site-header.is-scrolled .sub-nav-links a {
+        padding: 4px;
+        font-size: .66rem;
+      }
+
+      .site-header.is-scrolled .top-header-row {
+        gap: 8px;
+        row-gap: 0;
+      }
+
+      .site-header.is-scrolled .search-wrap {
+        height: 0;
+        max-height: 0;
+        min-height: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .site-header.is-scrolled .instagram-follow-link {
+        width: 38px;
+        height: 38px;
+        padding: 8px;
+      }
+
+      .site-header.is-scrolled .instagram-follow-full,
+      .site-header.is-scrolled .instagram-follow-short {
+        display: none;
       }
 
       .hero {
@@ -2485,7 +2531,7 @@
           <p>Thoughtful cakes and sweet treats, made fresh in Mumbai for birthdays, celebrations, and all the little reasons to gather.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#our-products">Explore categories <span aria-hidden="true">↗</span></a>
-            <a class="hero-secondary" href="#about-section">Plan a custom cake</a>
+            <a class="hero-secondary" href="https://ig.me/m/tempting.cakes" data-custom-order>Plan a custom cake</a>
           </div>
           <div class="hero-rating">
             <span class="hero-stars" aria-label="5 stars">★★★★★</span>
@@ -3035,6 +3081,7 @@
     });
 
     let orderNoticeTimer = null;
+    let customOrderRedirectTimer = null;
 
     function showOrderNotice(message, duration = 6500) {
       const notice = document.getElementById("orderNotice");
@@ -3069,6 +3116,20 @@
     }
 
     document.addEventListener("click", (e) => {
+      const customOrderLink = e.target.closest("[data-custom-order]");
+      if (customOrderLink) {
+        e.preventDefault();
+        showOrderNotice(
+          "Lovely choice! 🎂 We’d love to make your celebration extra special. Tell us your date, guest count, flavour, and design idea in our Instagram messages. Taking you there now…",
+          3400
+        );
+        window.clearTimeout(customOrderRedirectTimer);
+        customOrderRedirectTimer = window.setTimeout(() => {
+          window.location.assign(customOrderLink.href);
+        }, 2600);
+        return;
+      }
+
       const orderLink = e.target.closest("[data-order-item]");
       if (orderLink) {
         const orderedItem = menuItems.find((item) => item.id === orderLink.dataset.orderItem);
